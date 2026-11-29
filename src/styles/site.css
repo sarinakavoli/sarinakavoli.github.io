@@ -195,3 +195,12 @@
   /* inner pages: the same 0/1 layer, fixed to the viewport behind the content */
   .page-bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
   .page main,.page footer{position:relative;z-index:1}
+
+/* Home on wide screens: keep the text and the badge in one centred block (max 1200px)
+   with side margins, instead of pushing them to opposite edges. */
+@media (min-width:901px){
+  .herobody{width:100%;max-width:1200px;margin:0 auto;grid-template-columns:minmax(0,1fr) 280px;column-gap:64px;padding-left:64px;padding-right:64px}
+}
+/* Home: page links sit on the same row as the icon links */
+.hero-links{display:flex;flex-wrap:wrap;align-items:center;column-gap:40px;row-gap:8px}
+.hero-links .sitenav{margin-top:0}

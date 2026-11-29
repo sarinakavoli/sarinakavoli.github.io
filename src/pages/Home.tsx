@@ -15,8 +15,10 @@ export default function Home() {
           <div className="intro">
             <h1>Hi, I’m Sarina</h1>
             <p className="lead">A fourth year Computer Science student who builds full stack apps, research tools and award winning hackathon projects, with Java, Python, React and Spring Boot.</p>
-            <IconLinks variant="hero" />
-            <PageLinks showHome={false} />
+            <div className="hero-links">
+              <IconLinks variant="hero" />
+              <PageLinks showHome={false} />
+            </div>
           </div>
           <IdBadge />
         </div>
