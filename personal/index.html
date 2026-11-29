@@ -224,6 +224,8 @@
   .intro-links .bi{width:22px;height:22px}
   .intro-links b{font-family:"Pixelify Sans";font-weight:600}
   .intro-links i{font-style:normal;font-family:"Pixelify Sans";margin-left:2px}
+  .gb-status{margin:10px 0 0;font-size:17px;min-height:1em}
+  .gb button:disabled,.gb input:disabled,.gb textarea:disabled{opacity:.55;cursor:not-allowed}
   .easel{position:relative;cursor:zoom-in}
   .easel img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--ink);border-radius:4px;transition:opacity .5s}
   .easel-cap{font-size:16px;margin-top:6px;text-align:center;min-height:20px}
@@ -710,13 +712,15 @@
 
         <section class="page" id="guestbook">
           <h2>guestbook 💌</h2>
-          <p>leave a little note! (in this demo, notes only save in your own browser.)</p>
+          <p>leave a little note for me and everyone who visits ♡</p>
           <form class="gb" id="gb">
-            <input name="n" placeholder="your name" maxlength="30" required>
-            <textarea name="m" rows="3" placeholder="say hi ♡" maxlength="200" required></textarea>
+            <input name="n" placeholder="your name" maxlength="30" required aria-label="your name">
+            <textarea name="m" rows="3" placeholder="say hi ♡" maxlength="200" required aria-label="your message"></textarea>
+            <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
             <button class="btn" type="submit">sign it ✦</button>
           </form>
-          <div id="entries"><div class="entry"><b>a friendly visitor</b> · <small>28.11.26</small><br>cute site!! love the floppy disk 💾</div></div>
+          <p id="gb-status" class="gb-status" role="status"></p>
+          <div id="entries"></div>
         </section>
 
         <section class="page" id="links">
@@ -968,18 +972,6 @@ document.getElementById('easel').onclick=()=>arts[ei].click();
 let n=1337; try{ n=+(localStorage.getItem('visits')||1336)+1; localStorage.setItem('visits',n);}catch(e){}
 document.getElementById('counter').innerHTML=String(n).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('');
 
-/* ---------- guestbook (local only) ---------- */
-const entries=document.getElementById('entries');
-function addEntry(name,msg,date){ const d=document.createElement('div'); d.className='entry';
-  const b=document.createElement('b'); b.textContent=name; const s=document.createElement('small'); s.textContent=date;
-  d.append(b,' · ',s,document.createElement('br'),msg); entries.prepend(d); }
-let saved=[]; try{ saved=JSON.parse(localStorage.getItem('gb')||'[]'); }catch(e){}
-saved.forEach(e=>addEntry(e.n,e.m,e.d));
-document.getElementById('gb').onsubmit=e=>{ e.preventDefault(); const f=e.target;
-  const d=new Date().toLocaleDateString('en-GB').replace(/\//g,'.');
-  addEntry(f.n.value,f.m.value,d); saved.push({n:f.n.value,m:f.m.value,d});
-  try{ localStorage.setItem('gb',JSON.stringify(saved)); }catch(err){} f.reset(); };
-
 /* ---------- draggable stickers ---------- */
 document.querySelectorAll('.sticker').forEach(s=>{
   s.addEventListener('pointerdown',e=>{
@@ -1006,5 +998,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   });
 }
 </script>
+<script type="module" src="guestbook.js"></script>
 </body>
 </html>
