@@ -12,12 +12,12 @@ export default function Home() {
       <main className="hero">
         <BinaryBackground fixed={false} />
         <div className="herobody">
-          <div className="intro">
+          <div className="intro card">
             <h1>Hi, I’m Sarina</h1>
             <p className="lead">A fourth year Computer Science student who builds full stack apps, research tools and award winning hackathon projects, with Java, Python, React and Spring Boot.</p>
             <div className="hero-links">
               <IconLinks variant="hero" />
-              <PageLinks showHome={false} />
+              <PageLinks showHome={false} withIcons />
             </div>
           </div>
           <IdBadge />
