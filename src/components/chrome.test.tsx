@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, cleanup } from '@testing-library/react'
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import ThemeToggle from './ThemeToggle'
 import IconLinks from './IconLinks'
@@ -27,6 +27,30 @@ describe('ThemeToggle', () => {
     fireEvent.click(btn)
     expect(document.documentElement.dataset.theme).toBe('light')
     expect(themeColor()).toBe('#FAFAFA')
+  })
+
+  it('re-syncs to the saved theme when restored from bfcache', () => {
+    document.documentElement.dataset.theme = 'light'
+    render(<ThemeToggle />)
+    localStorage.setItem('theme', 'dark')
+    act(() => {
+      const e = new Event('pageshow') as Event & { persisted: boolean }
+      e.persisted = true
+      window.dispatchEvent(e)
+    })
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(themeColor()).toBe('#181818')
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeTruthy()
+  })
+
+  it('re-syncs when another tab changes the theme', () => {
+    document.documentElement.dataset.theme = 'light'
+    render(<ThemeToggle />)
+    localStorage.setItem('theme', 'dark')
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'theme', newValue: 'dark' })) })
+    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(themeColor()).toBe('#181818')
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeTruthy()
   })
 
   it('reads the stored theme on a later render', () => {

@@ -53,6 +53,8 @@ export default function IdBadge() {
             <span className="idinfo"><span className="idname">Sarina Kavoli</span><span className="idrole">Software Developer</span>
               <span className="idmeta"><span>Toronto, ON</span><span>CS, York U</span></span></span>
           </button>
+          {/* React 18 passes unknown attributes through as strings, so inert needs ''. React 19 treats
+              inert as a boolean ('' would mean not inert): on upgrade use inert (or inert={true}). */}
           <div className="face back" id="back" ref={back} {...{ inert: '' }}>
             <div className="band"><b>Say hi</b><span>Contact</span></div>
             <ul>
