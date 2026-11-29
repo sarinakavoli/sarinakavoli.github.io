@@ -1,5 +1,5 @@
 .DS_Store
 .superpowers/
-personal/images/originals/
+public/personal/images/originals/
 node_modules/
 dist/
