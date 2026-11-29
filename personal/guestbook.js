@@ -3,10 +3,10 @@
 // These values identify the project; they are not secrets. Access is controlled by
 // the security rules in /firestore.rules, which only allow reading and adding valid notes.
 const firebaseConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  appId: '',
+  apiKey: 'AIzaSyCDMeMBtBTFM0YX-YB4PRcUNajq-3nzUOg',
+  authDomain: 'portfolio-c61fc.firebaseapp.com',
+  projectId: 'portfolio-c61fc',
+  appId: '1:783915101188:web:dc9ac818c1bb6526c79951',
 };
 
 const form = document.getElementById('gb');
