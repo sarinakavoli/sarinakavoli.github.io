@@ -1,0 +1,997 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sarina's corner ✦</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Gaegu:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff7eb6; --pink-d:#e8579a; --pink-l:#ffd6e8; --paper:#fff6fa; --ink:#3a1f35;
+    --lilac:#c9b6ff; --mint:#9ff0d0; --sky:#a8dcff; --butter:#fff1a8;
+    --hp:#ff5c8a; --mp:#7aa8ff; --xp:#7ee0a8;
+    --shadow: 4px 4px 0 var(--ink);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:"Gaegu",cursive; font-size:19px; color:var(--ink);
+    background-color:#ffb3d4;
+    background-image:radial-gradient(#ffffff88 1.5px,transparent 1.6px),radial-gradient(#ff8fc288 1.5px,transparent 1.6px);
+    background-size:28px 28px; background-position:0 0,14px 14px;
+    overflow-x:hidden; cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 11 11' shape-rendering='crispEdges'%3E%3Cpath fill='%233a1f35' d='M0 0h1v9H0zM1 1h1v1H1zM2 2h1v1H2zM3 3h1v1H3zM4 4h1v1H4zM5 5h1v1H5zM6 6h1v1H6zM1 8h1v1H1zM2 7h1v1H2zM3 7h3v1H3zM4 8h1v2H4zM5 9h1v1H5z'/%3E%3Cpath fill='%23ff7eb6' d='M1 2h1v6H1zM2 3h1v4H2zM3 4h1v3H3zM4 5h1v2H4zM5 6h1v1H5z'/%3E%3C/svg%3E") 0 0, auto;
+  }
+  a,button{cursor:pointer;font:inherit;color:inherit}
+  button{background:none;border:none}
+
+  /* ================= BOOT SCREEN ================= */
+  #boot{position:fixed;inset:0;z-index:100;background:#ffe3ef;display:grid;place-items:center;transition:opacity .6s, visibility .6s}
+  #boot.gone{opacity:0;visibility:hidden}
+  .boot-inner{text-align:center;padding:16px}
+  .boot-inner h1{font-family:"Pixelify Sans";font-size:clamp(34px,6vw,56px);letter-spacing:.02em;color:#fff;text-shadow:3px 3px 0 var(--pink-d),5px 5px 0 var(--ink)}
+  .boot-inner p.hint{display:inline-block;margin-top:14px;font-family:"Pixelify Sans";font-size:clamp(17px,2.4vw,22px);background:var(--butter);border:3px solid var(--ink);border-radius:99px;padding:4px 18px;box-shadow:3px 3px 0 var(--ink)}
+  .boot-inner p.hint b{color:var(--pink-d)}
+  .desk-wrap{--s:1.15;width:calc(300px*var(--s));height:calc(220px*var(--s));margin:26px auto 10px}
+  .desk{position:relative;width:300px;height:220px;transform:scale(var(--s));transform-origin:top left}
+  @media (min-width:520px) and (min-height:560px){.desk-wrap{--s:1.55}}
+  @media (min-width:800px) and (min-height:720px){.desk-wrap{--s:1.9}}
+  .monitor{position:absolute;left:80px;top:0;width:140px;height:118px;background:var(--pink-l);border:3px solid var(--ink);border-radius:14px 14px 8px 8px;box-shadow:var(--shadow)}
+  .screen{position:absolute;inset:14px 16px 22px;background:#2b1640;border:3px solid var(--ink);border-radius:8px;overflow:hidden;font-family:VT323;color:var(--mint);font-size:14px;padding:4px 6px;text-align:left;line-height:1.05}
+  .base{position:absolute;left:62px;top:122px;width:176px;height:44px;background:var(--pink);border:3px solid var(--ink);border-radius:8px;box-shadow:var(--shadow)}
+  .slot{position:absolute;left:58px;top:16px;width:60px;height:7px;background:var(--pink-d);border:2px solid var(--ink);border-radius:3px}
+  .floppy{position:absolute;right:0;top:150px;width:58px;height:58px;background:var(--lilac);border:3px solid var(--ink);border-radius:4px;box-shadow:var(--shadow);transition:transform .25s}
+  .floppy::before{content:"";position:absolute;left:12px;top:-3px;width:28px;height:18px;background:#e8e8f0;border:3px solid var(--ink);border-top:none}
+  .floppy::after{content:"";position:absolute;left:9px;bottom:5px;width:34px;height:20px;background:#fff;border:3px solid var(--ink);border-radius:2px}
+  .floppy{cursor:pointer;animation:nudge 1.6s ease-in-out infinite}
+  @keyframes nudge{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-6deg)}}
+  .floppy:hover,.floppy:focus-visible{animation:none;transform:translateY(-8px) rotate(-8deg) scale(1.08);outline:none;box-shadow:0 0 0 4px var(--butter),var(--shadow)}
+  .click-me{position:absolute;right:-6px;top:212px;font-family:"Pixelify Sans";font-size:14px;color:var(--pink-d);white-space:nowrap;pointer-events:none;animation:nudge 1.6s ease-in-out infinite}
+  .floppy.insert ~ .click-me{display:none}
+  .floppy.insert{animation:insert 1.1s cubic-bezier(.45,0,.3,1) forwards;box-shadow:none}
+  @keyframes insert{0%{transform:translate(0,0) rotate(0)}45%{transform:translate(-118px,-96px) rotate(0)}68%{transform:translate(-118px,-64px)}100%{transform:translate(-118px,-34.5px) scale(1,0)}}
+  .slot.glow{box-shadow:0 0 0 3px var(--butter),0 0 12px 4px var(--mint);transition:box-shadow .3s}
+  .devlog{position:absolute;left:0;top:140px;width:70px;height:56px;background:var(--butter);border:3px solid var(--ink);border-radius:4px;box-shadow:var(--shadow);transform:rotate(-12deg);font-family:"Pixelify Sans";font-size:12px;display:grid;place-items:center;line-height:1}
+  .skip{margin-top:14px;font-size:19px;text-decoration:underline;opacity:.75}
+  .skip:hover{opacity:1}
+
+  /* ================= SPARKLE TRAIL ================= */
+  .spark{position:fixed;pointer-events:none;z-index:200;font-size:14px;animation:spark .8s ease-out forwards}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2) rotate(120deg);opacity:0}}
+
+  /* ================= LAYOUT ================= */
+  .wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+  header.banner{text-align:center;position:relative;padding-top:6px}
+  .title{font-family:"Pixelify Sans";font-weight:700;font-size:clamp(38px,7vw,64px);color:#fff;letter-spacing:.02em;
+    text-shadow:3px 3px 0 var(--pink-d),6px 6px 0 var(--ink)}
+  .title span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+  .subtitle{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 10px;margin-top:10px;padding:6px 16px;background:var(--paper);border:2px solid var(--ink);border-radius:99px;box-shadow:3px 3px 0 var(--ink);font-family:"Pixelify Sans";font-size:16px;letter-spacing:.02em}
+  .subtitle i{font-style:normal;color:var(--pink-d)}
+  .intro{max-width:760px;margin:16px auto 0;padding:18px 20px 14px;text-align:left;position:relative;transform:rotate(-.4deg)}
+  .intro p{font-size:20px;line-height:1.4}
+  .intro-tag{position:absolute;top:-16px;left:18px;background:var(--butter);border:3px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:"Pixelify Sans";font-size:16px;padding:1px 10px;border-radius:6px;transform:rotate(-3deg)}
+  .intro-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .intro-chips button{background:#fff;border:2px solid var(--ink);border-radius:99px;padding:0 10px;font-family:"Gaegu",cursive;font-size:17px;transition:transform .15s, background .15s, box-shadow .15s}
+  .intro-chips button:hover,.intro-chips button:focus-visible{transform:translateY(-3px) rotate(-3deg);background:var(--pink-l);box-shadow:2px 2px 0 var(--ink);outline:none}
+  .intro-chips button:active{transform:translateY(0)}
+  .pulse{animation:pulse 1.2s ease-out}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,126,182,.9)}100%{box-shadow:0 0 0 18px rgba(255,126,182,0)}}
+  .quest{background:#fff;border:2px solid var(--ink);border-left:8px solid var(--pink);border-radius:8px;padding:8px 10px;margin-bottom:10px;font-size:17px;line-height:1.3}
+  .quest b{font-family:"Pixelify Sans";font-size:16px;font-weight:600}
+  .chips.inv i{font-size:17px;transition:transform .15s, background .15s}
+  .chips.inv i:hover{transform:translateY(-3px) rotate(-4deg);background:var(--butter)}
+  .ach{background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);border-radius:10px;padding:12px 14px;margin-top:14px}
+  .ach-head{display:flex;align-items:center;gap:12px}
+  .ach-head b{display:block;font-family:"Pixelify Sans";font-size:19px}
+  .ach-head small{font-size:16px;opacity:.75}
+  .ach-ico{width:46px;height:46px;flex:none;border:3px solid var(--ink);border-radius:50%;background:var(--butter);display:grid;place-items:center;font-size:24px}
+  .ach-badge{margin-left:auto;font-family:VT323;font-size:18px;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:99px;padding:0 10px;white-space:nowrap}
+  .ach p{margin:10px 0 0}
+  .ach.locked{opacity:.55;border-style:dashed;box-shadow:none}
+  .sticker.cam img{width:96px;display:block;border:3px solid var(--ink);border-radius:6px;transform:rotate(6deg);pointer-events:none}
+  .inline-cam{height:34px;vertical-align:-8px;border:2px solid var(--ink);border-radius:5px;transform:rotate(-4deg);margin-left:4px}
+  .lgroup{margin-top:18px;padding-bottom:4px;border-bottom:2px dashed var(--pink)}
+  .lcards{display:grid;gap:10px;margin-top:10px}
+  .lcard{display:flex;align-items:center;gap:12px;background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);border-radius:8px;padding:8px 12px;text-decoration:none;transition:transform .15s, background .15s}
+  .lcard:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--pink-l)}
+  .lcard .lic{width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:22px;border:2px solid var(--ink);border-radius:8px;background:var(--butter)}
+  .lcard b{display:block;font-family:"Pixelify Sans";font-size:18px}
+  .lcard small{font-size:16px;opacity:.75}
+  .lcard .arr{margin-left:auto;font-family:"Pixelify Sans";font-size:20px}
+  .sitebtn{white-space:nowrap;font-size:11px !important}
+  .sgroup{background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);border-radius:10px;margin-top:14px;overflow:hidden}
+  .sg-head{display:flex;align-items:center;gap:10px;background:var(--c);border-bottom:3px solid var(--ink);padding:6px 12px}
+  .sg-head b{font-family:"Pixelify Sans";font-size:18px}
+  .sg-head small{margin-left:auto;font-family:VT323;font-size:17px}
+  .sg-ico{font-size:22px}
+  .slots{display:flex;flex-wrap:wrap;gap:8px;padding:12px}
+  .skill{border:2px solid var(--ink);border-radius:6px;padding:2px 10px;background:var(--paper);font-size:18px;box-shadow:2px 2px 0 var(--ink);transition:transform .15s, background .15s}
+  .skill:hover{transform:translate(-2px,-3px) rotate(-2deg);background:var(--c)}
+  .cart{cursor:pointer}
+  .cart::after{content:"open ↗";position:absolute;right:8px;bottom:6px;font-family:VT323;font-size:15px;opacity:0;transition:opacity .2s}
+  .cart:hover::after,.cart:focus-visible::after{opacity:.8}
+  .cart{padding-bottom:22px}
+  #pm{position:fixed;inset:0;z-index:140;background:rgba(40,16,34,.6);display:none;place-items:center;padding:20px}
+  #pm.on{display:grid}
+  .pm-win{width:min(680px,100%);max-height:88vh;overflow:auto;animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
+  .pm-x{width:18px;height:18px;border:2px solid var(--ink);background:#fff;border-radius:4px;font-family:VT323;font-size:14px;line-height:1;color:var(--ink)}
+  .pm-body{padding:18px 22px 22px;background:var(--paper)}
+  .pm-top{display:flex;gap:14px;align-items:center}
+  .pm-ico{width:64px;height:64px;flex:none;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-size:34px;box-shadow:3px 3px 0 var(--ink)}
+  .pm-top h2{margin:0}
+  .pm-meta{font-family:VT323;font-size:18px}
+  .pm-sum{margin-top:12px;font-size:19px;line-height:1.4}
+  #pm ul{padding-left:20px;line-height:1.35}
+  #pm li{margin-bottom:4px}
+  #pm li::marker{content:"✦  ";color:var(--pink-d)}
+  .idcard{margin-top:10px}
+  .id-name{display:block;font-family:"Pixelify Sans";font-size:21px;line-height:1.1}
+  .id-role{font-size:17px;color:var(--pink-d);margin-top:2px}
+  .id-facts{list-style:none;margin-top:8px;display:grid;gap:5px;font-size:16px;line-height:1.15}
+  .id-facts li{display:flex;gap:6px;align-items:flex-start}
+  .id-facts span{flex:none}
+  .id-links{display:flex;gap:6px;margin-top:10px}
+  .id-links a{flex:1;text-align:center;text-decoration:none;font-size:18px;background:#fff;border:2px solid var(--ink);border-radius:6px;box-shadow:2px 2px 0 var(--ink);padding:2px 0;transition:transform .15s, background .15s}
+  .id-links a:hover{transform:translate(-1px,-2px);background:var(--pink-l)}
+  .hometown{background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);border-radius:10px;overflow:hidden;margin-bottom:6px}
+  .ht-sky{position:relative;height:120px;background:linear-gradient(180deg,#ffb3d4 0%,#ffe3ef 70%);border-bottom:3px solid var(--ink)}
+  .ht-sky svg{position:absolute;inset:0;width:100%;height:100%}
+  .ht-label{position:absolute;left:12px;top:10px;font-family:"Pixelify Sans";font-size:18px;background:var(--butter);border:2px solid var(--ink);border-radius:6px;padding:0 8px;transform:rotate(-3deg)}
+  .hometown p,.hometown ul{margin:10px 14px 0}
+  .hometown p:last-of-type{margin-bottom:0}
+  .ht-list{list-style:none;padding-bottom:12px;display:grid;gap:4px}
+  .postcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:14px}
+  .postcard{position:relative;background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);padding:10px 10px 8px;transform:rotate(var(--r));transition:transform .2s;cursor:zoom-in}
+  .postcard:hover{transform:rotate(0) translateY(-6px) scale(1.03)}
+  .postcard img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border:2px solid var(--ink)}
+  .postcard figcaption{font-family:"Pixelify Sans";font-size:16px;margin-top:8px}
+  .postcard figcaption small{display:block;font-family:"Gaegu",cursive;font-size:15px}
+  .stamp{position:absolute;top:-12px;right:-10px;width:42px;height:48px;display:grid;place-items:center;font-size:22px;background:var(--butter);border:2px dashed var(--ink);border-radius:3px;transform:rotate(8deg);box-shadow:2px 2px 0 var(--ink)}
+  .dlg{position:fixed;inset:0;z-index:145;background:rgba(40,16,34,.6);display:none;place-items:center;padding:20px}
+  .dlg.on{display:grid}
+  .dlg-win{width:min(720px,100%);max-height:92vh;display:flex;flex-direction:column;overflow:hidden;animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
+  .dlg-x{width:18px;height:18px;border:2px solid var(--ink);background:#fff;border-radius:4px;font-family:VT323;font-size:14px;line-height:1;color:var(--ink)}
+  .rs-body{flex:1;background:#e9e2e6;padding:12px;min-height:0}
+  .rs-frame{width:100%;height:min(68vh,820px);border:3px solid var(--ink);border-radius:4px;background:#fff;display:block}
+  .rs-fallback{font-size:15px;margin-top:6px;text-align:center}
+  .dlg-actions{display:flex;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--paper);border-top:3px solid var(--ink)}
+  .dlg-actions .btn{text-decoration:none;display:inline-block}
+  .btn.alt{background:#fff;color:var(--ink)}
+  .em-win{width:min(440px,100%)}
+  .em-body{padding:22px 20px 0;background:var(--paper);text-align:center}
+  .em-body p{margin:6px 0 14px}
+  .em-ico{font-size:44px}
+  .em-addr{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap}
+  .em-addr code{font-family:VT323;font-size:22px;background:#fff;border:2px dashed var(--pink-d);border-radius:6px;padding:2px 10px}
+  .em-body .dlg-actions{border-top:none;background:none;padding:16px 0 22px}
+  .bi{width:20px;height:20px;display:block}
+  .lcard .lic .bi{width:24px;height:24px}
+  .id-links{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .id-links a{display:flex;align-items:center;justify-content:center;gap:6px;font-family:"Pixelify Sans";font-size:14px;padding:4px 6px}
+  .id-links .bi{width:16px;height:16px}
+  .id-links .ei{font-weight:normal;font-size:15px}
+  .side{align-items:start}
+  .quest.edu{border-left-color:var(--lilac)}
+  .edu-courses{font-size:15px;opacity:.8}
+  .ht-card{max-width:240px;margin:14px auto 18px}
+  .ht-card img{aspect-ratio:1}
+  .door{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;height:170px;padding:0;overflow:hidden;background:var(--bg);border:3px solid var(--ink);border-radius:10px;box-shadow:var(--shadow);transition:transform .2s, box-shadow .2s}
+  .door-img{display:block;width:100%;height:84px;background-size:cover;background-position:center;border-bottom:3px solid var(--ink);transition:transform .3s}
+  .door b{font-family:"Pixelify Sans";font-size:17px;margin:8px 10px 0}
+  .door small{font-size:15px;margin:0 10px;opacity:.75}
+  .door-go{position:absolute;right:8px;bottom:6px;font-family:"Pixelify Sans";font-size:14px;color:var(--pink-d)}
+  .door:hover,.door:focus-visible{transform:translate(-2px,-4px) rotate(-1deg);box-shadow:6px 7px 0 var(--ink);outline:none}
+  .door:hover .door-img{transform:scale(1.06)}
+  .back-link{display:inline-block;margin-bottom:10px;font-family:"Pixelify Sans";font-size:15px;text-decoration:none;background:#fff;border:2px solid var(--ink);border-radius:99px;padding:2px 12px;box-shadow:2px 2px 0 var(--ink)}
+  .back-link:hover{background:var(--butter)}
+  .sticker.svgcam img{width:96px;display:block;transform:rotate(var(--rot,6deg));pointer-events:none}
+  .inline-svgcam{height:34px;vertical-align:-6px;margin-left:6px;transform:rotate(-6deg)}
+  nav.tabs{margin:0 0 -3px;display:flex;flex-direction:row;flex-wrap:wrap;gap:6px 6px;padding:0 10px;position:relative;z-index:2}
+  nav.tabs .tab{flex:0 0 auto;width:auto;transform:none!important;font-size:15px;padding:5px 11px 7px;border-radius:8px 8px 0 0;box-shadow:none;border-bottom-width:3px}
+  nav.tabs .tab:hover{transform:translateY(-3px)!important;background:var(--butter)}
+  nav.tabs .tab[aria-selected="true"]{background:var(--pink);color:#fff;border-bottom-color:var(--pink);transform:translateY(-2px)!important}
+  .grid > aside:first-child, .side{position:sticky;top:16px}
+  .listen-sub{font-size:16px;margin:2px 0 8px;opacity:.8}
+  .piano-video{display:block;width:100%;aspect-ratio:16/9;background:#2b1640;border:3px solid var(--ink);border-radius:6px}
+  .grid > *, .main-col, .window, .content, .page{min-width:0}
+  .ach-head{flex-wrap:wrap}
+  .ach-head > div{flex:1 1 160px;min-width:0}
+  img, video{max-width:100%}
+  @media (max-width:520px){
+    .wrap{padding:16px 12px 48px}
+    .content{padding:16px 14px}
+    .title{font-size:clamp(30px,9vw,40px)}
+    .subtitle{font-size:13px;padding:8px 16px;flex-direction:column;gap:2px;border-radius:16px}
+    .subtitle i{display:none}
+    .intro{padding:18px 14px 12px}
+    .intro p{font-size:18px}
+    nav.tabs{padding:0 4px}
+    nav.tabs .tab{font-size:13px;padding:4px 8px 6px}
+    .duo{gap:10px}
+    .postcards{grid-template-columns:1fr}
+    .tiles{grid-template-columns:1fr 1fr}
+    .pm-body{padding:14px}
+    .rs-frame{height:60vh}
+    .card{grid-template-columns:96px 1fr}
+  }
+  .easel{position:relative;cursor:zoom-in}
+  .easel img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:3px solid var(--ink);border-radius:4px;transition:opacity .5s}
+  .easel-cap{font-size:16px;margin-top:6px;text-align:center;min-height:20px}
+  .easel-dots{display:flex;gap:5px;justify-content:center;margin-top:4px}
+  .easel-dots i{width:8px;height:8px;border:2px solid var(--ink);border-radius:50%;background:#fff}
+  .easel-dots i.on{background:var(--pink)}
+  .marquee{margin:14px auto 0;max-width:760px;background:var(--ink);color:var(--butter);font-family:VT323;font-size:20px;border-radius:6px;overflow:hidden;white-space:nowrap;border:3px solid var(--ink);box-shadow:var(--shadow)}
+  .marquee div{display:inline-block;padding:4px 0;animation:scroll 22s linear infinite}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .grid{display:grid;grid-template-columns:220px 1fr 210px;gap:20px;margin-top:22px;align-items:start}
+  .panel{background:var(--paper);border:3px solid var(--ink);border-radius:10px;box-shadow:var(--shadow)}
+
+  /* player card */
+  .card{padding:12px}
+  .avatar{width:100%;aspect-ratio:1;border:3px solid var(--ink);border-radius:8px;background:linear-gradient(160deg,var(--sky),var(--lilac));display:grid;place-items:center;overflow:hidden}
+  .avatar svg{width:78%;image-rendering:pixelated;transition:transform .2s}
+  .avatar:hover svg{transform:scale(1.06) rotate(-3deg)}
+  .stat{display:flex;justify-content:space-between;font-family:VT323;font-size:20px;margin-top:6px}
+  .bar{height:12px;border:2px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden;margin-top:2px}
+  .bar i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bars-label{display:flex;justify-content:space-between;font-family:VT323;font-size:18px;margin-top:8px}
+
+  .tab{background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);padding:6px 12px;font-family:"Pixelify Sans";font-size:19px;text-align:left;border-radius:4px;transition:transform .15s, background .15s;display:flex;gap:8px;align-items:center}
+  .tab:nth-child(odd){transform:rotate(-2.5deg)} .tab:nth-child(even){transform:rotate(2deg)}
+  .tab:hover{transform:rotate(0) translateX(6px);background:var(--butter)}
+  .tab[aria-selected="true"]{background:var(--pink);color:#fff;transform:rotate(0) translateX(10px)}
+
+  /* window */
+  .window{overflow:hidden}
+  .titlebar{display:flex;align-items:center;justify-content:space-between;background:var(--pink);color:#fff;border-bottom:3px solid var(--ink);padding:6px 10px;font-family:"Pixelify Sans";font-size:17px}
+  .dots{display:flex;gap:6px}
+  .dots b{width:18px;height:18px;border:2px solid var(--ink);background:#fff;border-radius:4px;display:grid;place-items:center;font-size:12px;color:var(--ink);font-family:VT323}
+  .content{padding:20px 22px;background-image:radial-gradient(var(--pink-l) 1.2px,transparent 1.3px);background-size:18px 18px}
+  .page{display:none;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+  .page.on{display:block}
+  @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+  h2{font-family:"Pixelify Sans";font-size:28px;color:var(--pink-d);margin-bottom:8px}
+  h3{font-family:"Pixelify Sans";font-size:20px;margin:14px 0 6px}
+  .content p{line-height:1.35;margin-bottom:10px}
+  .hl{background:linear-gradient(transparent 55%,var(--butter) 55%)}
+  .fill{color:#b06a95;font-style:italic}
+
+  .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:10px}
+  /* hobby flip cards */
+  .flip{perspective:700px;height:170px}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .55s cubic-bezier(.3,1.4,.5,1);-webkit-transform-style:preserve-3d;transform-style:preserve-3d}
+  .flip.open .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;border:3px solid var(--ink);border-radius:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;text-align:center}
+  .face .ico{font-size:46px;line-height:1}
+  .face b{font-family:"Pixelify Sans";font-size:18px;margin-top:6px}
+  .face small{font-size:15px;opacity:.7}
+  .back{transform:rotateY(180deg);background:#fff;font-size:16px;line-height:1.2}
+
+  /* project cartridges */
+  .cart{background:var(--lilac);border:3px solid var(--ink);border-radius:10px 10px 4px 4px;box-shadow:var(--shadow);padding:10px 10px 12px;position:relative;transition:transform .2s}
+  .cart::before{content:"";position:absolute;top:-3px;left:22%;right:22%;height:10px;background:var(--ink);border-radius:0 0 4px 4px;opacity:.85}
+  .cart:hover{transform:translateY(-8px) rotate(-1.5deg)}
+  .label{background:#fff;border:2px solid var(--ink);border-radius:6px;height:80px;display:grid;place-items:center;font-size:34px;margin-top:8px}
+  .cart b{display:block;font-family:"Pixelify Sans";font-size:17px;margin-top:8px}
+  .cart small{font-size:15px}
+  .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+  .chips i{font-style:normal;font-family:VT323;font-size:16px;background:#fff;border:2px solid var(--ink);padding:0 6px;border-radius:99px}
+
+  /* guestbook */
+  form.gb{display:grid;gap:8px;margin-top:6px}
+  .gb input,.gb textarea{font:inherit;font-size:18px;border:3px solid var(--ink);border-radius:6px;padding:6px 8px;background:#fff;color:var(--ink)}
+  .btn{font-family:"Pixelify Sans";background:var(--pink);color:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);padding:6px 14px;border-radius:6px;justify-self:start;transition:transform .1s, box-shadow .1s}
+  .btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+  .entry{background:#fff;border:2px dashed var(--pink-d);border-radius:8px;padding:8px 10px;margin-top:10px}
+  .entry b{font-family:"Pixelify Sans"}
+  .linkrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+  .linkrow a{background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);padding:4px 12px;border-radius:6px;text-decoration:none;font-family:"Pixelify Sans";transition:transform .15s}
+  .linkrow a:hover{transform:translateY(-3px) rotate(-2deg);background:var(--mint)}
+
+  /* right column */
+  .side{display:flex;flex-direction:column;gap:18px}
+  .box{padding:12px}
+  .box h4{font-family:"Pixelify Sans";font-size:17px;margin-bottom:6px;color:var(--pink-d)}
+  .player{display:flex;align-items:center;gap:10px}
+  .disc{width:52px;height:52px;border-radius:50%;border:3px solid var(--ink);background:radial-gradient(circle,#fff 0 18%,var(--ink) 19% 23%,var(--pink) 24% 60%,var(--lilac) 61%);flex:none}
+  .disc.spin{animation:spin 2.4s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .play{width:34px;height:34px;border:3px solid var(--ink);border-radius:50%;background:var(--butter);font-size:14px;flex:none}
+  .song{font-size:16px;line-height:1.1}
+  .eq{display:flex;gap:3px;height:18px;align-items:flex-end;margin-top:8px}
+  .eq i{width:6px;background:var(--pink-d);height:3px;border-radius:2px}
+  .eq.on i{animation:eq .7s ease-in-out infinite alternate}
+  .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.05s}.eq i:nth-child(5){animation-delay:.25s}
+  @keyframes eq{from{height:3px}to{height:18px}}
+  .counter{display:flex;gap:3px;justify-content:center}
+  .counter span{background:var(--ink);color:var(--mint);font-family:VT323;font-size:24px;width:22px;text-align:center;border-radius:3px}
+  .mood{display:flex;gap:6px;flex-wrap:wrap}
+  .mood button{font-size:24px;border:2px solid transparent;border-radius:8px;padding:0 3px;transition:transform .15s}
+  .mood button:hover{transform:scale(1.2)}
+  .mood button.on{border-color:var(--ink);background:var(--butter)}
+  .sitebtn{width:88px;height:31px;margin:0 auto;border:2px solid var(--ink);background:linear-gradient(90deg,var(--pink),var(--lilac));color:#fff;font-family:"Pixelify Sans";font-size:12px;display:grid;place-items:center;text-shadow:1px 1px 0 var(--ink)}
+
+  /* stickers */
+  .sticker{position:absolute;z-index:5;font-size:40px;cursor:grab;user-select:none;touch-action:none;filter:drop-shadow(3px 3px 0 var(--ink));transition:transform .15s}
+  .sticker:hover{transform:scale(1.12) rotate(8deg)}
+  .sticker.drag{cursor:grabbing;transform:scale(1.2) rotate(-6deg);z-index:50}
+  footer{text-align:center;margin-top:30px;font-size:17px}
+
+  /* avatar photo */
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:contrast(1.05);transition:transform .3s}
+  .avatar:hover img{transform:scale(1.06)}
+
+  /* polaroid */
+  .polaroid{background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);padding:8px 8px 6px;display:inline-block;transform:rotate(-2deg);transition:transform .2s;cursor:zoom-in}
+  .polaroid:hover{transform:rotate(0) scale(1.03)}
+  .polaroid img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+  .polaroid figcaption{text-align:center;font-size:17px;margin-top:4px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;margin-top:12px}
+  .duo .polaroid img{aspect-ratio:3/4;object-fit:cover}
+  .duo .polaroid:nth-child(1) img{object-position:50% 60%}
+  .duo .polaroid:nth-child(2) img{object-position:62% 50%}
+  .duo .polaroid:nth-child(2){transform:rotate(2.5deg)}
+
+  /* art gallery */
+  .gallery{columns:2 180px;column-gap:20px;margin-top:12px}
+  .frame-art{break-inside:avoid;margin-bottom:20px;background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);padding:8px;border-radius:4px;cursor:zoom-in;transition:transform .2s}
+  .frame-art:nth-child(3n+1){transform:rotate(-1.5deg)} .frame-art:nth-child(3n+2){transform:rotate(1deg)} .frame-art:nth-child(3n){transform:rotate(-.5deg)}
+  .frame-art:hover{transform:translateY(-6px) rotate(0) scale(1.03)}
+  .frame-art img{display:block;width:100%;height:auto;border:2px solid var(--ink)}
+  .frame-art b{display:block;font-family:"Pixelify Sans";font-size:15px;margin-top:6px}
+  .frame-art small{font-size:15px;opacity:.75}
+
+  /* film strip */
+  .strip{background:#1a1418;border:3px solid var(--ink);box-shadow:var(--shadow);border-radius:6px;padding:22px 12px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;position:relative;margin-top:12px;
+    background-image:radial-gradient(circle at 50% 50%,#ffe3ef 3.5px,transparent 4px),radial-gradient(circle at 50% 50%,#ffe3ef 3.5px,transparent 4px);
+    background-size:20px 22px,20px 22px;background-position:0 0,0 100%;background-repeat:repeat-x}
+  .strip::-webkit-scrollbar{height:10px}.strip::-webkit-scrollbar-thumb{background:var(--pink);border-radius:9px}
+  .shot{flex:none;scroll-snap-align:center;cursor:zoom-in;position:relative}
+  .shot img{display:block;height:220px;width:auto;border:2px solid #000;filter:grayscale(1) contrast(1.05);transition:filter .3s, transform .3s}
+  .shot:hover img{transform:scale(1.03)}
+  .shot span{position:absolute;left:4px;bottom:-18px;font-family:VT323;color:#ffb34d;font-size:15px}
+  .grain{font-family:VT323;font-size:19px;margin-top:10px}
+
+  /* lightbox */
+  #lb{position:fixed;inset:0;z-index:150;background:rgba(40,16,34,.82);display:none;place-items:center;padding:24px}
+  #lb.on{display:grid}
+  #lb figure{max-width:min(900px,92vw);text-align:center}
+  #lb img{max-width:100%;max-height:78vh;border:4px solid #fff;box-shadow:6px 6px 0 var(--pink);animation:pop .3s cubic-bezier(.2,.9,.3,1.3)}
+  #lb figcaption{color:#fff;margin-top:10px;font-size:20px}
+  #lb .x{position:absolute;top:14px;right:18px;color:#fff;font-family:"Pixelify Sans";font-size:28px}
+
+  /* piano */
+  .piano-wrap{margin-top:18px;background:#fff;border:3px solid var(--ink);box-shadow:var(--shadow);border-radius:10px;padding:12px}
+  .piano{position:relative;display:flex;height:130px;margin-top:8px;user-select:none;touch-action:none}
+  .key{flex:1;border:3px solid var(--ink);border-left-width:0;background:#fff;border-radius:0 0 8px 8px;position:relative;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-family:VT323;font-size:16px;color:#999;transition:background .08s, transform .08s;transform-origin:top}
+  .key:first-child{border-left-width:3px}
+  .key.blk{position:absolute;top:0;width:7.6%;height:62%;background:var(--ink);color:#fff8;z-index:2;border-width:3px;border-radius:0 0 6px 6px;font-size:13px}
+  .key.down{background:var(--pink-l);transform:scaleY(.985)}
+  .key.blk.down{background:var(--pink-d)}
+  .note-fly{position:absolute;pointer-events:none;font-size:22px;color:var(--pink-d);animation:fly 1s ease-out forwards;z-index:3}
+  @keyframes fly{to{transform:translateY(-70px) rotate(20deg);opacity:0}}
+  .back a.go{display:inline-block;margin-top:8px;font-family:"Pixelify Sans";font-size:14px;background:var(--pink);color:#fff;border:2px solid var(--ink);border-radius:6px;padding:2px 8px;text-decoration:none}
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr}
+    nav.tabs{flex-direction:row;flex-wrap:wrap}
+    .card{display:grid;grid-template-columns:110px 1fr;gap:12px}
+    .side{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+    .sticker{display:none}
+    .grid > aside:first-child, .side{position:static}
+  }
+  @media (max-width:1300px){ .sticker{display:none} }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ BOOT ============ -->
+<div id="boot" role="dialog" aria-label="Start screen">
+  <div class="boot-inner">
+    <h1>welcome to sarina's corner</h1>
+    <p class="hint">💾 click the <b>floppy disk</b> to start</p>
+    <div class="desk-wrap"><div class="desk">
+      <div class="monitor"><div class="screen" id="bootlog">&gt; waiting for disk_</div></div>
+      <div class="base"><div class="slot"></div></div>
+      <div class="devlog">hi!! ♡</div>
+      <button class="floppy" id="floppy" aria-label="Insert floppy disk to start"></button>
+      <span class="click-me">↑ click me!</span>
+    </div></div>
+    <button class="skip" id="skip">skip intro →</button>
+  </div>
+</div>
+
+<!-- draggable stickers -->
+<div class="sticker" style="left:4%;top:160px">🎨</div>
+<div class="sticker cam" style="left:2.5%;top:430px"><img src="images/cam-slr.jpg" alt="my analog film camera" draggable="false" style="transform:rotate(-6deg)"></div>
+<div class="sticker cam" style="right:2.5%;top:460px"><img src="images/cam-open.jpg" alt="my film camera with the back open" draggable="false" style="transform:rotate(5deg)"></div>
+<div class="sticker cam" style="right:3%;top:110px"><img src="images/camcorder.png" alt="camcorder sticker" draggable="false"></div>
+<div class="sticker" style="right:5%;top:1080px">🎹</div>
+<div class="sticker" style="right:3%;top:760px">✈️</div>
+
+<div class="wrap">
+  <header class="banner">
+    <div class="title" id="title">hi, welcome in!</div>
+    <div class="subtitle"><span>Software Developer</span><i>·</i><span>Computer Science @ York University</span><i>·</i><span>Toronto, ON</span></div>
+    <div class="panel intro">
+      <span class="intro-tag">hi, I'm Sarina ✿</span>
+      <p>I'm Sarina, a <span class="hl">fourth-year computer science student at York University</span>, originally from <b>Tehran, Iran</b>. I'm drawn to the <b>software side</b> of things, like building how a program works and solving the problems underneath it, more than design and front-end. You can find the things I've built on my <a href="https://github.com/sarinakavoli" target="_blank" rel="noopener" class="hl">GitHub</a>, or say hi on <a href="https://www.linkedin.com/in/sarina-kavoli" target="_blank" rel="noopener" class="hl">LinkedIn</a>.</p>
+      <p style="margin-top:8px">In my free time I paint in oils, fill sketchbooks with oil pastels, play piano, travel, and take street photos on film. This little corner of the internet is where all of that lives ✦</p>
+      <div class="intro-chips">
+        <button data-goto="education">🎓 CS student @ YorkU</button>
+        <button data-goto="projects">💻 software dev</button>
+        <button data-goto="skills">🛠️ skills &amp; tools</button>
+        <button data-goto="gallery">🎨 painting</button>
+        <button data-goto="piano-page">🎹 piano</button>
+        <button data-goto="film">📷 photography</button>
+        <button data-goto="adventures">🏕️ adventures</button>
+      </div>
+    </div>
+    <div class="marquee"><div id="marq"></div></div>
+  </header>
+
+  <div class="grid">
+    <!-- LEFT: player card + nav -->
+    <aside>
+      <div class="panel card">
+        <div class="avatar" title="that's me!">
+          <img src="images/profile.jpg" alt="Photo of me, Sarina, with shoulder-length wavy brown hair">
+        </div>
+        <div class="idcard">
+          <b class="id-name">Sarina Kavoli</b>
+          <div class="id-role">Computer Science student</div>
+          <ul class="id-facts">
+            <li><span>🎓</span>York University · 4th year</li>
+            <li><span>📅</span>graduating Dec 2027</li>
+            <li><span>📍</span>Toronto, ON</li>
+            <li><span>🏡</span>from Tehran, Iran</li>
+            <li><span>🔬</span>now: research assistant @ YorkU</li>
+          </ul>
+          <div class="id-links">
+            <a href="https://github.com/sarinakavoli" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true" style="color:#181717"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>GitHub</span></a>
+            <a href="https://www.linkedin.com/in/sarina-kavoli" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true" style="color:#0A66C2"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+            <a href="mailto:kavolisarina@gmail.com" data-open="email" title="Email" aria-label="Email"><b class="ei">✉️</b><span>Email</span></a>
+            <a href="files/Sarina_Kavoli_Resume.pdf" data-open="resume" title="Résumé" aria-label="Résumé"><b class="ei">📄</b><span>Résumé</span></a>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- MIDDLE: window -->
+    <div class="main-col">
+        <nav class="tabs" role="tablist" aria-label="Pages">
+        <button class="tab" role="tab" aria-selected="true" data-page="home">🏠 home</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="about">🌸 more about me</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="education">🎓 education</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="experience">💼 experience</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="projects">💾 projects</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="skills">🛠️ skills &amp; tools</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="achievements">🏆 achievements</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="hobbies">🎹 hobbies</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="guestbook">💌 guestbook</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="links">🔗 links</button>
+      </nav>
+    <main class="panel window">
+      <div class="titlebar"><span id="wintitle">C:\home\welcome.txt</span><span class="dots"><b>_</b><b>□</b><b>×</b></span></div>
+      <div class="content">
+
+        <section class="page on" id="home">
+          <h2>welcome to my little corner ✿</h2>
+          <p>hi!! you found my corner of the internet. this is where I keep the stuff I <span class="hl">actually love</span>: paintings, film photos, piano, travels and the things I build.</p>
+          <p>looking for the serious version? my <span class="hl">professional portfolio</span> is coming soon ✦</p>
+          <h3>✦ currently</h3>
+          <p>🔬 researching: a Unity game that helps new students find their way around YorkU<br>
+             🖍️ drawing: oil pastel figure studies in my sketchbook<br>
+             🎞️ shooting: street photography on film<br>
+             🛠️ building: this website!!</p>
+          <h3>✦ updates</h3>
+          <p><b>28.11.26</b> · the site is born! poke around and sign the guestbook ♡<br>
+             <b>new!</b> · our project Shaghayegh won the "Untold Story" award at HuskyHack 2026 🌺 see <a href="#" class="hl" data-goto="achievements">achievements</a></p>
+        </section>
+
+        <section class="page" id="achievements">
+          <h2>achievements 🏆</h2>
+          <p>milestones, events and things I'm proud of. like trophies, but in a little box.</p>
+
+          <div class="ach">
+            <div class="ach-head"><span class="ach-ico">🌺</span><div><b>HuskyHack 2026 · "Untold Story" award</b><small>hackathon · George Brown Polytechnic</small></div><span class="ach-badge">🏆 winner</span></div>
+            <p>My teammate <a href="https://www.linkedin.com/in/hildakarimpour/" target="_blank" rel="noopener" class="hl">Hilda Karimpour</a> and I built <b>Shaghayegh</b> in just <b>12 hours</b>: an interactive field of more than <b>40,000 poppies</b> beneath Damavand Mountain. Each flower represents a victim, a life, and a story that should never be forgotten. Visitors land in the field and can walk through thousands of flowers stretching across the landscape.</p>
+            <div class="chips" style="margin-top:8px"><i>Three.js</i><i>Blender</i><i>Python</i></div>
+            <div class="linkrow" style="margin-top:12px"><a href="https://lnkd.in/eX_r7tyT" target="_blank" rel="noopener">🌺 see the project</a><a href="https://lnkd.in/eNmCwF3N" target="_blank" rel="noopener">📝 devpost</a></div>
+            <p style="font-size:17px">this is only the beginning for Shaghayegh. we're hoping to keep developing it into a more immersive and meaningful experience.</p>
+            <div class="duo">
+              <figure class="polaroid zoom" data-cap="HuskyHack! badge acquired"><img src="images/huskyhack.jpg" alt="Me holding my HuskyHack hackathon badge next to the event banner" loading="lazy"><figcaption>badge acquired ✦</figcaption></figure>
+              <figure class="polaroid zoom" data-cap="heads down, hacking"><img src="images/hackathon-room.jpg" alt="Hackathon room full of students on laptops" loading="lazy"><figcaption>heads down, hacking</figcaption></figure>
+            </div>
+          </div>
+
+          <div class="ach">
+            <div class="ach-head"><span class="ach-ico">📜</span><div><b>Certificate of Recognition · Bethune College</b><small>peer tutor · York University · 2025–26</small></div><span class="ach-badge">recognized</span></div>
+            <p>Recognized for my contributions to the student experience after a year of tutoring math and computer science every week.</p>
+          </div>
+
+          <div class="ach">
+            <div class="ach-head"><span class="ach-ico">🎓</span><div><b>4th year CS @ York University</b><small>B.Sc. Computer Science · graduating Dec 2027</small></div><span class="ach-badge">level 4</span></div>
+          </div>
+
+          <div class="ach locked">
+            <div class="ach-head"><span class="ach-ico">🔒</span><div><b>next achievement</b><small>still loading…</small></div><span class="ach-badge">???</span></div>
+          </div>
+        </section>
+
+        <section class="page" id="about">
+          <h2>more about me 🌸</h2>
+          <p>the short version is up top. here's a little more: where I come from, what I'm like, and a few fast facts ✦</p>
+          <figure class="polaroid zoom" style="max-width:260px;margin:4px 0 10px" data-cap="me, behind rainy glass"><img src="images/film-portrait-2.jpg" alt="Black and white film portrait of me with braids behind a rainy window" loading="lazy"><figcaption>me, on film ✦</figcaption></figure>
+          <h3 id="home-town">✦ home town: Tehran</h3>
+          <div class="hometown">
+            <div class="ht-sky" aria-hidden="true">
+              <svg viewBox="0 0 400 120" preserveAspectRatio="none">
+                <path d="M0 120 L0 92 L40 80 L80 88 L120 70 L150 78 L190 40 L215 30 L240 42 L280 74 L320 66 L360 82 L400 76 L400 120 Z" fill="#c9b6ff" stroke="#3a1f35" stroke-width="3"/>
+                <path d="M196 38 L215 30 L234 40 L226 48 L215 42 L204 48 Z" fill="#fff" stroke="#3a1f35" stroke-width="2"/>
+                <rect x="40" y="96" width="14" height="24" fill="#ff7eb6" stroke="#3a1f35" stroke-width="2"/>
+                <rect x="60" y="88" width="18" height="32" fill="#fff1a8" stroke="#3a1f35" stroke-width="2"/>
+                <path d="M300 120 L300 104 Q308 70 316 104 L316 120 Z" fill="#9ff0d0" stroke="#3a1f35" stroke-width="2"/>
+                <rect x="330" y="92" width="16" height="28" fill="#a8dcff" stroke="#3a1f35" stroke-width="2"/>
+                <rect x="96" y="100" width="20" height="20" fill="#ffd6e8" stroke="#3a1f35" stroke-width="2"/>
+              </svg>
+              <span class="ht-label"><bdi lang="fa">تهران</bdi> · Tehran</span>
+            </div>
+            <p>I grew up in <b>Tehran</b>, the capital of Iran: a huge, busy city at the foot of the Alborz mountains, with Mount Damavand, the tallest peak in Iran, not far away. It's the same mountain our hackathon project <a href="#" class="hl" data-goto="achievements">Shaghayegh</a> is set beneath 🌺</p>
+            <figure class="postcard zoom ht-card" style="--r:-2deg" data-cap="Mount Damavand · near Tehran, Iran" data-full="images/damavand.jpg"><img src="images/thumb-damavand.jpg" alt="Snow-streaked Mount Damavand rising above green hills under a blue sky with white clouds" loading="lazy"><span class="stamp">🏔️</span><figcaption>Mount Damavand<small>📍 near Tehran, Iran</small></figcaption></figure>
+          </div>
+          <h3>✦ skills</h3>
+          <p>Java, Python, JavaScript, C#, C, SQL, React, Spring Boot and more. see the full list in <a href="#" class="hl" data-goto="skills">skills &amp; tools</a> 🛠️</p>
+          <h3>✦ fast facts</h3>
+          <p>📍 based in: Toronto, ON<br>
+             🏡 home town: Tehran, Iran<br>
+             🎓 studying: Computer Science @ York University (4th year)<br>
+             🎨 off-screen: painting, piano, film photography and travel</p>
+        </section>
+
+        <section class="page" id="hobbies">
+          <h2>hobbies ✿</h2>
+          <p>the things I do when I'm not coding. click a card to step inside ✦</p>
+          <div class="tiles">
+            <button class="door" data-goto="gallery" style="--bg:var(--mint)"><span class="door-img" style="background-image:url(images/art-mountain.jpg)"></span><b>🎨 painting</b><small>oils, oil pastels &amp; drawing</small><span class="door-go">open →</span></button>
+            <button class="door" data-goto="piano-page" style="--bg:var(--lilac)"><span class="door-img" style="background-image:url(media/piano-poster.jpg)"></span><b>🎹 piano</b><small>listen to me play, or play along</small><span class="door-go">open →</span></button>
+            <button class="door" data-goto="film" style="--bg:var(--pink-l)"><span class="door-img" style="background-image:url(images/film/thumb-11.jpg)"></span><b>📷 photography</b><small>street photography on film</small><span class="door-go">open →</span></button>
+            <button class="door" data-goto="adventures" style="--bg:var(--sky)"><span class="door-img" style="background-image:url(images/adventures/thumb-lake-sunrise.jpg)"></span><b>🏕️ adventures</b><small>postcards from my travels</small><span class="door-go">open →</span></button>
+          </div>
+
+
+        </section>
+
+        <section class="page" id="gallery">
+          <a href="#" class="back-link" data-goto="hobbies">← back to hobbies</a>
+          <h2>art gallery 🎨</h2>
+          <p>paintings and oil pastel drawings. click any piece to see it bigger!</p>
+          <div class="gallery">
+            <figure class="frame-art" data-cap="the mountain · oil on canvas"><img src="images/art-mountain.jpg" alt="Oil painting of a snowy mountain under a red sky with golden swirls, above blue water" loading="lazy"><b>the mountain</b><small>oil on canvas</small></figure>
+            <figure class="frame-art" data-cap="the mountain (close-up) · oil on canvas · detail"><img src="images/art-mountain-detail.jpg" alt="Close-up of the painted mountain peak in warm pinks and purples" loading="lazy"><b>the mountain (close-up)</b><small>oil on canvas · detail</small></figure>
+            <figure class="frame-art" data-cap="three women · paint on paper"><img src="images/art-teal-street.jpg" alt="Painting of three women standing in a teal street scene" loading="lazy"><b>three women</b><small>paint on paper</small></figure>
+            <figure class="frame-art" data-cap="still life with pomegranate · acrylic on canvas"><img src="images/art-still-life.jpg" alt="Painting of a fruit still life: a dark bowl of fruit, grapes, an apple, peaches and a pomegranate" loading="lazy"><b>still life with pomegranate</b><small>acrylic on canvas</small></figure>
+            <figure class="frame-art" data-cap="green sofa · oil pastel"><img src="images/art-green-sofa.jpg" alt="Oil pastel of a figure curled up on a green sofa" loading="lazy"><b>green sofa</b><small>oil pastel</small></figure>
+            <figure class="frame-art" data-cap="standing figure · oil pastel"><img src="images/art-standing-figure.jpg" alt="Oil pastel figure study in greens and blues" loading="lazy"><b>standing figure</b><small>oil pastel</small></figure>
+            <figure class="frame-art" data-cap="hands · oil pastel"><img src="images/art-hands.jpg" alt="Oil pastel of many white hands reaching toward a blue shape on a red background" loading="lazy"><b>hands</b><small>oil pastel</small></figure>
+            <figure class="frame-art" data-cap="poppies under the mountain · oil pastel"><img src="images/art-poppies.jpg" alt="Oil pastel sketch of a blue mountain with red poppies in the foreground" loading="lazy"><b>poppies under the mountain</b><small>oil pastel</small></figure>
+            <figure class="frame-art" data-cap="two figures on blue · oil pastel"><img src="images/art-blue-figures.jpg" alt="Oil pastel of dark figures curled together on a light blue background" loading="lazy"><b>two figures on blue</b><small>oil pastel</small></figure>
+            <figure class="frame-art" data-cap="hand study · pencil on canvas"><img src="images/art-hand-study.jpg" alt="Pencil sketch of an open, upturned hand on a white canvas" loading="lazy"><b>hand study</b><small>pencil on canvas</small></figure>
+          </div>
+        </section>
+
+        <section class="page" id="film">
+          <a href="#" class="back-link" data-goto="hobbies">← back to hobbies</a>
+          <h2 class="h-icon">photography <img src="images/camcorder.png" alt="" class="inline-cam"></h2>
+          <p>I love <span class="hl">street photography</span>: everyday moments, people passing by, and the city in soft light. this is <b>my very first roll of film</b>, shot on Fujifilm 400. scroll sideways and click a frame to develop it ✦</p>
+          <div class="strip" id="strip">
+            <figure class="shot" data-cap="campus bench, Huron St" data-full="images/film/roll-01.jpg"><img src="images/film/thumb-01.jpg" alt="Black and white film photo: A park bench under a tree in front of a brick campus building" loading="lazy"><span>▸ 01A</span></figure>
+            <figure class="shot" data-cap="a blur through the trees" data-full="images/film/roll-02.jpg"><img src="images/film/thumb-02.jpg" alt="Black and white film photo: A motion-blurred figure walking under a row of trees" loading="lazy"><span>▸ 02A</span></figure>
+            <figure class="shot" data-cap="under the bare trees" data-full="images/film/roll-03.jpg"><img src="images/film/thumb-03.jpg" alt="Black and white film photo: A person sitting cross-legged against a tree in a park" loading="lazy"><span>▸ 03A</span></figure>
+            <figure class="shot" data-cap="ski hill in spring" data-full="images/film/roll-04.jpg"><img src="images/film/thumb-04.jpg" alt="Black and white film photo: A person in sunglasses in front of a grassy ski hill with chairlifts" loading="lazy"><span>▸ 04A</span></figure>
+            <figure class="shot" data-cap="first snow" data-full="images/film/roll-05.jpg"><img src="images/film/thumb-05.jpg" alt="Black and white film photo: An empty bench in a snowy park in front of houses" loading="lazy"><span>▸ 05A</span></figure>
+            <figure class="shot" data-cap="chairlifts, out of season" data-full="images/film/roll-06.jpg"><img src="images/film/thumb-06.jpg" alt="Black and white film photo: A ski hill with chairlifts and bare trees" loading="lazy"><span>▸ 06A</span></figure>
+            <figure class="shot" data-cap="Mr. Frostee Freeze" data-full="images/film/roll-07.jpg"><img src="images/film/thumb-07.jpg" alt="Black and white film photo: The front of a vintage slush truck" loading="lazy"><span>▸ 07A</span></figure>
+            <figure class="shot" data-cap="a ride in the park" data-full="images/film/roll-08.jpg"><img src="images/film/thumb-08.jpg" alt="Black and white film photo: A man and a smiling child riding a bike down a tree-lined path" loading="lazy"><span>▸ 08A</span></figure>
+            <figure class="shot" data-cap="St. Alban's Square" data-full="images/film/roll-09.jpg"><img src="images/film/thumb-09.jpg" alt="Black and white film photo: People gathered on blankets in a leafy park with a guitar against a tree" loading="lazy"><span>▸ 09A</span></figure>
+            <figure class="shot" data-cap="noodle night" data-full="images/film/roll-10.jpg"><img src="images/film/thumb-10.jpg" alt="Black and white film photo: A bowl of noodles topped with green onions" loading="lazy"><span>▸ 10A</span></figure>
+            <figure class="shot" data-cap="downtown toronto, CN tower in the fog" data-full="images/film/roll-11.jpg"><img src="images/film/thumb-11.jpg" alt="Black and white film photo: Downtown Toronto street with the CN Tower in the fog" loading="lazy"><span>▸ 11A</span></figure>
+            <figure class="shot" data-cap="by the bus window" data-full="images/film/roll-12.jpg"><img src="images/film/thumb-12.jpg" alt="Black and white film photo: Someone on their phone by a bus window with trees outside" loading="lazy"><span>▸ 12A</span></figure>
+          </div>
+          <p class="grain">film: Fujifilm 400 · roll no. 01 · 12 frames</p>
+        </section>
+
+        <section class="page" id="adventures">
+          <a href="#" class="back-link" data-goto="hobbies">← back to hobbies</a>
+          <h2>adventures 🏕️</h2>
+          <p>postcards from the places I've wandered: lakes, pine forests, and skies so dark you can see the Milky Way. click a postcard to see it full size ✦</p>
+          <div class="postcards">
+            <figure class="postcard zoom" style="--r:-2deg" data-cap="meteor shower night · near Blue Mountain, Ontario" data-full="images/adventures/night-sky.jpg"><img src="images/adventures/thumb-night-sky.jpg" alt="The Milky Way stretching across a dark night sky" loading="lazy"><span class="stamp">📌</span><figcaption>meteor shower night<small>📍 near Blue Mountain, Ontario</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1.5deg" data-cap="sunrise on the dock · Blue Mountain, Ontario" data-full="images/adventures/lake-sunrise.jpg"><img src="images/adventures/thumb-lake-sunrise.jpg" alt="A wooden dock with chairs over a calm lake at sunrise" loading="lazy"><span class="stamp">🌅</span><figcaption>sunrise on the dock<small>📍 Blue Mountain, Ontario</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1deg" data-cap="the path down to the lake · Blue Mountain, Ontario" data-full="images/adventures/pine-path.jpg"><img src="images/adventures/thumb-pine-path.jpg" alt="A sunlit dirt path through tall pine trees leading to a lake" loading="lazy"><span class="stamp">🌲</span><figcaption>the path down to the lake<small>📍 Blue Mountain, Ontario</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:2deg" data-cap="feet over the water · Blue Mountain, Ontario" data-full="images/adventures/dock-feet.jpg"><img src="images/adventures/thumb-dock-feet.jpg" alt="Looking down at sneakers dangling over dark lake water from a dock" loading="lazy"><span class="stamp">🛶</span><figcaption>feet over the water<small>📍 Blue Mountain, Ontario</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1.5deg" data-cap="berries on a summer branch · Toronto, ON" data-full="images/adventures/berry-branch.jpg"><img src="images/adventures/thumb-berry-branch.jpg" alt="A leafy branch with small ripening red berries at dusk" loading="lazy"><span class="stamp">🍒</span><figcaption>berries on a summer branch<small>📍 Toronto, ON</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1deg" data-cap="a wall by the lake · Centre Island, Toronto" data-full="images/adventures/lake-wall.jpg"><img src="images/adventures/thumb-lake-wall.jpg" alt="A sunlit stone seawall in front of a bright blue lake and sky" loading="lazy"><span class="stamp">🌊</span><figcaption>a wall by the lake<small>📍 Centre Island, Toronto</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1deg" data-cap="green fields through the car window · Elora, Ontario" data-full="images/adventures/car-window.jpg"><img src="images/adventures/thumb-car-window.jpg" alt="View through a car window of a green field, trees and barns under a blue sky" loading="lazy"><span class="stamp">🚗</span><figcaption>green fields through the car window<small>📍 Elora, Ontario</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1.5deg" data-cap="a tiny snail on a maple leaf · Elora, Ontario" data-full="images/adventures/snail-leaf.jpg"><img src="images/adventures/thumb-snail-leaf.jpg" alt="A tiny snail resting on a big sunlit green maple leaf" loading="lazy"><span class="stamp">🐌</span><figcaption>a tiny snail on a maple leaf<small>📍 Elora, Ontario</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1.5deg" data-cap="the leaning tower, up close · Pisa, Italy" data-full="images/adventures/leaning-tower.jpg"><img src="images/adventures/thumb-leaning-tower.jpg" alt="Looking up at the white marble arcades of the Leaning Tower of Pisa against a blue sky" loading="lazy"><span class="stamp">🏛️</span><figcaption>the leaning tower, up close<small>📍 Pisa, Italy</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1deg" data-cap="the Arno at golden hour · Pisa, Italy" data-full="images/adventures/arno-river.jpg"><img src="images/adventures/thumb-arno-river.jpg" alt="The Arno river curving between colourful buildings with mountains behind" loading="lazy"><span class="stamp">🌇</span><figcaption>the Arno at golden hour<small>📍 Pisa, Italy</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1deg" data-cap="houses along the Arno · Florence, Italy" data-full="images/adventures/arno-houses.jpg"><img src="images/adventures/thumb-arno-houses.jpg" alt="A row of orange, yellow and green Italian houses along a river wall" loading="lazy"><span class="stamp">🏠</span><figcaption>houses along the Arno<small>📍 Florence, Italy</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:2deg" data-cap="a narrow Italian street · Florence, Italy" data-full="images/adventures/italian-alley.jpg"><img src="images/adventures/thumb-italian-alley.jpg" alt="People walking down a narrow stone street between tall yellow buildings" loading="lazy"><span class="stamp">🍝</span><figcaption>a narrow Italian street<small>📍 Florence, Italy</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1.5deg" data-cap="storm clouds over the falls · Niagara Falls" data-full="images/adventures/horseshoe-falls.jpg"><img src="images/adventures/thumb-horseshoe-falls.jpg" alt="Rough water at the edge of Horseshoe Falls under dramatic grey clouds" loading="lazy"><span class="stamp">🌊</span><figcaption>storm clouds over the falls<small>📍 Niagara Falls</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1deg" data-cap="downtown on a quiet afternoon · Toronto" data-full="images/adventures/toronto-street.jpg"><img src="images/adventures/thumb-toronto-street.jpg" alt="Black and white photo of a downtown Toronto street with a streetcar and tall buildings" loading="lazy"><span class="stamp">🚋</span><figcaption>downtown on a quiet afternoon<small>📍 Toronto</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1.5deg" data-cap="a window to the sunset · a subway station, Toronto" data-full="images/adventures/concrete-window.jpg"><img src="images/adventures/thumb-concrete-window.jpg" alt="A rounded window in a concrete subway station wall looking out at traffic and an orange sunset" loading="lazy"><span class="stamp">🌆</span><figcaption>a window to the sunset<small>📍 a subway station, Toronto</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:2deg" data-cap="a walk through the ravine · Toronto" data-full="images/adventures/ravine-trees.jpg"><img src="images/adventures/thumb-ravine-trees.jpg" alt="Tall bare trees and fresh green ground cover in a wooded ravine near houses" loading="lazy"><span class="stamp">🌳</span><figcaption>a walk through the ravine<small>📍 Toronto</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1deg" data-cap="the sun meeting the sea · Bandar Anzali, Iran" data-full="images/adventures/sea-sunrise.jpg"><img src="images/adventures/thumb-sea-sunrise.jpg" alt="The sun setting over gentle waves of the Caspian Sea" loading="lazy"><span class="stamp">🌅</span><figcaption>the sun meeting the sea<small>📍 Bandar Anzali, Iran</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1.5deg" data-cap="me, by the water · Vancouver, BC" data-full="images/adventures/me-waterfront.jpg"><img src="images/adventures/thumb-me-waterfront.jpg" alt="Me with long dark hair looking out over the water toward clouds and mountains" loading="lazy"><span class="stamp">🧥</span><figcaption>me, by the water<small>📍 Vancouver, BC</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:1.5deg" data-cap="a road toward the mountains · Vancouver, BC" data-full="images/adventures/mountain-road.jpg"><img src="images/adventures/thumb-mountain-road.jpg" alt="A quiet road lined with tall pines leading toward blue mountains" loading="lazy"><span class="stamp">⛰️</span><figcaption>a road toward the mountains<small>📍 Vancouver, BC</small></figcaption></figure>
+            <figure class="postcard zoom" style="--r:-1deg" data-cap="sunset over the pond · Rasht, Iran" data-full="images/adventures/pond-sunset.jpg"><img src="images/adventures/thumb-pond-sunset.jpg" alt="The sun setting behind trees, reflected in a still pond under patterned clouds" loading="lazy"><span class="stamp">🌄</span><figcaption>sunset over the pond<small>📍 Rasht, Iran</small></figcaption></figure>
+          </div>
+        </section>
+
+        <section class="page" id="education">
+          <h2>education 🎓</h2>
+          <p>where I'm learning the foundations of software.</p>
+          <div class="quest edu"><b>🎓 B.Sc. Computer Science</b> · York University · <small>Sep 2023 – Dec 2027</small><br>4th year · Toronto, ON<br><span class="edu-courses">key courses: Software Design · Data Structures · Databases · Software Tools (C, Linux) · Applied Machine Learning</span></div>
+          <p style="margin-top:12px">see what I've built with it in <a href="#" class="hl" data-goto="projects">projects</a> ✦</p>
+        </section>
+
+        <section class="page" id="experience">
+          <h2>experience 💼</h2>
+          <p>roles where I've built, researched and taught.</p>
+          <div class="quest"><b>💼 Software Development Intern</b> · Silverberry.ai (WoundScribe) · <small>May–Aug 2026</small><br>designed a Firestore schema, built Plot v1 (PDFs → videos &amp; GIFs), shipped a 30-page website and ran QA</div>
+          <div class="quest"><b>🔬 Undergraduate Research Assistant</b> · York University · <small>May 2026–now</small><br>building a Unity campus game with a 5-person team, with levels modelled in Blender</div>
+          <div class="quest"><b>📚 Peer Tutor</b> · York University · <small>2025–26</small><br>tutored math &amp; CS every week and helped students debug their code</div>
+          <p style="margin-top:12px">the full details are on my <a href="files/Sarina_Kavoli_Resume.pdf" class="hl" data-open="resume">résumé</a> 📄</p>
+        </section>
+
+        <section class="page" id="piano-page">
+          <a href="#" class="back-link" data-goto="hobbies">← back to hobbies</a>
+          <h2>piano 🎹</h2>
+          <p>my way of unwinding after a long day of code.</p>
+          <div class="piano-wrap listen">
+            <h3 style="margin:0">🎧 listen to me play</h3>
+            <p class="listen-sub">a recording from one of my practice sessions</p>
+            <video class="piano-video" controls preload="none" playsinline poster="media/piano-poster.jpg">
+              <source src="media/piano.mp4" type="video/mp4">
+              your browser can't play this video.
+            </video>
+          </div>
+
+          <div class="piano-wrap">
+            <h3 style="margin:0">🎹 play me a song</h3>
+            <div class="piano" id="piano"></div>
+          </div>
+        </section>
+
+        <section class="page" id="projects">
+          <h2>projects 💾</h2>
+          <p>things I've built, as game cartridges. <b>click one to open the full story!</b> more on my <a href="https://github.com/sarinakavoli" target="_blank" rel="noopener" class="hl">GitHub</a>.</p>
+          <div class="tiles">
+            <div class="cart" data-proj="shaghayegh" tabindex="0" role="button" style="background:#ffc2d1"><div class="label">🌺</div><b>Shaghayegh</b><small>a field of 40,000+ poppies beneath Damavand, built in 12 hours · 🏆 HuskyHack winner</small><div class="chips"><i>Three.js</i><i>Blender</i><i>Python</i></div></div>
+            <div class="cart" data-proj="musicmind" tabindex="0" role="button"><div class="label">🎵</div><b>MusicMind</b><small>an AI agent that turns plain-language goals into Spotify playlists · 1,039 JUnit tests</small><div class="chips"><i>Java</i><i>JavaFX</i><i>OpenAI</i><i>PostgreSQL</i></div></div>
+            <div class="cart" data-proj="campus" tabindex="0" role="button" style="background:var(--mint)"><div class="label">🏫</div><b>YorkU Campus Game</b><small>4 campus levels guiding first-year students around York (research project)</small><div class="chips"><i>Unity</i><i>C#</i><i>Blender</i></div></div>
+            <div class="cart" data-proj="planner" tabindex="0" role="button" style="background:var(--sky)"><div class="label">📅</div><b>Smart Study Planner</b><small>full-stack planner with calendar view, overdue alerts and a REST API</small><div class="chips"><i>React</i><i>Spring Boot</i><i>PostgreSQL</i></div></div>
+            <div class="cart" data-proj="bike" tabindex="0" role="button" style="background:var(--butter)"><div class="label">🚲</div><b>Bike Sharing DB</b><small>a normalized 14-table database for SoBi Hamilton</small><div class="chips"><i>SQL Server</i><i>SQL</i></div></div>
+            <div class="cart" data-proj="site" tabindex="0" role="button" style="background:var(--pink-l)"><div class="label">🌐</div><b>This Website</b><small>handmade, of course</small><div class="chips"><i>HTML</i><i>CSS</i><i>JS</i></div></div>
+          </div>
+        </section>
+
+        <section class="page" id="skills">
+          <h2>skills &amp; tools 🛠️</h2>
+          <p>my inventory: the languages, tools and ideas I build with. hover over an item to pick it up!</p>
+          <div class="sgroup" style="--c:var(--pink-l)"><div class="sg-head"><span class="sg-ico">⌨️</span><b>languages</b><small>7 items</small></div><div class="slots"><span class="skill">Java</span><span class="skill">Python</span><span class="skill">JavaScript</span><span class="skill">C#</span><span class="skill">C</span><span class="skill">SQL</span><span class="skill">HTML / CSS</span></div></div>
+          <div class="sgroup" style="--c:var(--lilac)"><div class="sg-head"><span class="sg-ico">🧩</span><b>frameworks &amp; libraries</b><small>7 items</small></div><div class="slots"><span class="skill">React</span><span class="skill">Spring Boot</span><span class="skill">JavaFX</span><span class="skill">Flask</span><span class="skill">Three.js</span><span class="skill">REST APIs</span><span class="skill">OpenAI API (LLMs)</span></div></div>
+          <div class="sgroup" style="--c:var(--sky)"><div class="sg-head"><span class="sg-ico">🗄️</span><b>databases</b><small>3 items</small></div><div class="slots"><span class="skill">PostgreSQL</span><span class="skill">MS SQL Server</span><span class="skill">Firestore</span></div></div>
+          <div class="sgroup" style="--c:var(--mint)"><div class="sg-head"><span class="sg-ico">🧪</span><b>testing</b><small>3 items</small></div><div class="slots"><span class="skill">JUnit</span><span class="skill">pytest</span><span class="skill">QA testing</span></div></div>
+          <div class="sgroup" style="--c:var(--butter)"><div class="sg-head"><span class="sg-ico">🛠️</span><b>tools &amp; platforms</b><small>7 items</small></div><div class="slots"><span class="skill">Git</span><span class="skill">Linux</span><span class="skill">Docker</span><span class="skill">Unity</span><span class="skill">Blender</span><span class="skill">Firebase</span><span class="skill">Squarespace</span></div></div>
+          <div class="sgroup" style="--c:#ffd1b3"><div class="sg-head"><span class="sg-ico">📐</span><b>concepts</b><small>7 items</small></div><div class="slots"><span class="skill">data structures</span><span class="skill">software design</span><span class="skill">design patterns (Strategy, Command, Adapter, Facade)</span><span class="skill">database design &amp; normalization (3NF)</span><span class="skill">ER modelling</span><span class="skill">OAuth (PKCE)</span><span class="skill">applied machine learning</span></div></div>
+          <div class="sgroup" style="--c:#ffc2d1"><div class="sg-head"><span class="sg-ico">🎓</span><b>coursework @ YorkU</b><small>5 items</small></div><div class="slots"><span class="skill">Software Tools (C, Linux)</span><span class="skill">Databases</span><span class="skill">Data Structures</span><span class="skill">Software Design</span><span class="skill">Applied ML</span></div></div>
+          <p style="margin-top:14px">want to see these in action? check out my <a href="#" class="hl" data-goto="projects">projects</a> ✦</p>
+        </section>
+
+        <section class="page" id="guestbook">
+          <h2>guestbook 💌</h2>
+          <p>leave a little note! (in this demo, notes only save in your own browser.)</p>
+          <form class="gb" id="gb">
+            <input name="n" placeholder="your name" maxlength="30" required>
+            <textarea name="m" rows="3" placeholder="say hi ♡" maxlength="200" required></textarea>
+            <button class="btn" type="submit">sign it ✦</button>
+          </form>
+          <div id="entries"><div class="entry"><b>a friendly visitor</b> · <small>28.11.26</small><br>cute site!! love the floppy disk 💾</div></div>
+        </section>
+
+        <section class="page" id="links">
+          <h2>links 🔗</h2>
+          <p>all the places you can find me, sorted.</p>
+
+          <h3 class="lgroup">💼 professional</h3>
+          <div class="lcards">
+            <a class="lcard" href="https://github.com/sarinakavoli" target="_blank" rel="noopener"><span class="lic"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true" style="color:#181717"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span><b>GitHub</b><small>@sarinakavoli · my code &amp; projects</small></span><span class="arr">↗</span></a>
+            <a class="lcard" href="https://www.linkedin.com/in/sarina-kavoli" target="_blank" rel="noopener"><span class="lic"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true" style="color:#0A66C2"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span><span><b>LinkedIn</b><small>sarina-kavoli · experience &amp; updates</small></span><span class="arr">↗</span></a>
+            <a class="lcard" href="files/Sarina_Kavoli_Resume.pdf" data-open="resume"><span class="lic">📄</span><span><b>Résumé</b><small>PDF · one page</small></span><span class="arr">↓</span></a>
+          </div>
+
+          <h3 class="lgroup">✉️ contact</h3>
+          <div class="lcards">
+            <a class="lcard" href="mailto:kavolisarina@gmail.com" data-open="email"><span class="lic">✉️</span><span><b>Email</b><small>kavolisarina@gmail.com</small></span><span class="arr">→</span></a>
+          </div>
+
+          <h3 class="lgroup">🌸 social</h3>
+          <div class="lcards">
+            <a class="lcard" href="https://www.instagram.com/sarinakavoli" target="_blank" rel="noopener"><span class="lic"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true" style="color:#E4405F"><path fill="currentColor" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></span><span><b>Instagram</b><small>@sarinakavoli · private, send a request!</small></span><span class="arr">↗</span></a>
+
+            <a class="lcard" href="https://x.com/_sari_na_" target="_blank" rel="noopener"><span class="lic"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true" style="color:#000"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></span><span><b>X (Twitter)</b><small>@_sari_na_</small></span><span class="arr">↗</span></a>          </div>
+        </section>
+
+      </div>
+    </main>
+    </div>
+
+    <!-- RIGHT: widgets -->
+    <aside class="side">
+      <div class="panel box">
+        <h4>🖼️ on my easel</h4>
+        <figure class="easel" id="easel"><img id="easelImg" src="images/art-mountain.jpg" alt=""></figure>
+        <div class="easel-cap" id="easelCap"></div>
+        <div class="easel-dots" id="easelDots"></div>
+      </div>
+      <div class="panel box" style="text-align:center">
+        <h4>✦ you are visitor</h4>
+        <div class="counter" id="counter"></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>made with ♡, oil pastels and too much coffee · drag the stickers around!</footer>
+</div>
+
+<div id="pm" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="pm-win panel">
+    <div class="titlebar"><span id="pm-path">C:\\projects\\</span><span class="dots"><b>_</b><b>□</b><button class="pm-x" aria-label="Close">×</button></span></div>
+    <div class="pm-body">
+      <div class="pm-top"><div class="pm-ico" id="pm-ico"></div><div><h2 id="pm-title"></h2><div class="pm-meta" id="pm-meta"></div></div></div>
+      <p id="pm-sum" class="pm-sum"></p>
+      <h3>✦ what I built</h3><ul id="pm-pts"></ul>
+      <h3>✦ tech stack</h3><div class="chips" id="pm-tech"></div>
+      <div class="linkrow" id="pm-links" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+<div class="dlg" id="dlg-resume" role="dialog" aria-modal="true" aria-labelledby="rs-title">
+  <div class="dlg-win panel rs-win">
+    <div class="titlebar"><span id="rs-title">C:\\me\\Sarina_Kavoli_Resume.pdf</span><span class="dots"><button class="dlg-x" aria-label="Close">×</button></span></div>
+    <div class="rs-body">
+      <iframe class="rs-frame" title="Sarina Kavoli résumé" data-src="files/Sarina_Kavoli_Resume.pdf#view=FitH"></iframe>
+      <p class="rs-fallback">can't see the preview? <a href="files/Sarina_Kavoli_Resume.pdf" target="_blank" rel="noopener" class="hl">open it in a new tab ↗</a></p>
+    </div>
+    <div class="dlg-actions">
+      <a class="btn" href="files/Sarina_Kavoli_Resume.pdf" download="Sarina_Kavoli_Resume.pdf">⬇ download PDF</a>
+      <a class="btn alt" href="files/Sarina_Kavoli_Resume.pdf" target="_blank" rel="noopener">↗ open in new tab</a>
+    </div>
+  </div>
+</div>
+<div class="dlg" id="dlg-email" role="dialog" aria-modal="true" aria-labelledby="em-title">
+  <div class="dlg-win panel em-win">
+    <div class="titlebar"><span>C:\\me\\contact.exe</span><span class="dots"><button class="dlg-x" aria-label="Close">×</button></span></div>
+    <div class="em-body">
+      <div class="em-ico">💌</div>
+      <h2 id="em-title">say hi!</h2>
+      <p>I'd love to hear from you, whether it's about a role, a project or just to chat.</p>
+      <div class="em-addr"><code id="em-text">kavolisarina@gmail.com</code><button class="btn alt" id="em-copy">📋 copy</button></div>
+      <div class="dlg-actions" style="justify-content:center"><a class="btn" href="mailto:kavolisarina@gmail.com">✉️ open in my email app</a></div>
+    </div>
+  </div>
+</div>
+<div id="lb" role="dialog" aria-label="Enlarged image"><button class="x" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure></div>
+
+<script>
+/* ---------- boot ---------- */
+const boot=document.getElementById('boot'), log=document.getElementById('bootlog');
+function endBoot(){ boot.classList.add('gone'); fillBars(); try{sessionStorage.setItem('booted','1')}catch(e){} }
+let seen=false; try{seen=sessionStorage.getItem('booted')}catch(e){}
+if(seen){ boot.style.display='none'; setTimeout(fillBars,200); }
+document.getElementById('skip').onclick=endBoot;
+document.getElementById('floppy').onclick=function(){
+  this.classList.add('insert'); setTimeout(()=>document.querySelector('.slot').classList.add('glow'),900);
+  const lines=['> reading disk...','> mounting /art_gallery','> developing film...','> tuning piano... ok','> welcome!! ♡'];
+  log.textContent=''; let i=0;
+  const t=setInterval(()=>{ log.innerHTML+=lines[i]+'<br>'; i++; if(i===lines.length){clearInterval(t);setTimeout(endBoot,600);} },330);
+};
+
+/* ---------- bouncy title ---------- */
+const title=document.getElementById('title');
+title.innerHTML=[...title.textContent].map((c,i)=>`<span style="animation-delay:${i*.08}s">${c===' '?'&nbsp;':c}</span>`).join('');
+
+/* ---------- marquee ---------- */
+const m='★ welcome to my corner of the web ★ new paintings in the art gallery ★ a fresh roll of film just got developed ★ play the piano in hobbies! ★ sign my guestbook!! ★ ';
+document.getElementById('marq').textContent=m+m;
+
+/* ---------- stat bars ---------- */
+function fillBars(){ document.querySelectorAll('.bar i').forEach(b=>b.style.width=b.dataset.w+'%'); }
+
+/* ---------- tabs ---------- */
+const files={home:'C:\\home\\welcome.txt',about:'C:\\me\\about.txt',education:'C:\\me\\education.txt',experience:'C:\\me\\experience.txt',hobbies:'C:\\me\\hobbies\\','piano-page':'C:\\me\\hobbies\\piano\\',gallery:'C:\\me\\art\\gallery\\',film:'C:\\me\\film\\roll_01\\',adventures:'C:\\me\\adventures\\postcards\\',projects:'C:\\projects\\',skills:'C:\\me\\skills_and_tools.txt',achievements:'C:\\me\\trophies\\',guestbook:'C:\\guestbook.exe',links:'C:\\links.url'};
+function openPage(id){
+  const navId={gallery:'hobbies',film:'hobbies',adventures:'hobbies','piano-page':'hobbies'}[id]||id;
+  document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.page===navId)));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+  document.getElementById('wintitle').textContent=files[id];
+  const w=document.querySelector('.window'), top=w.getBoundingClientRect().top+scrollY-16;
+  if(Math.abs(scrollY-top)>4) scrollTo({top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>openPage(t.dataset.page));
+document.querySelectorAll('[data-goto]').forEach(a=>a.onclick=e=>{
+  e.preventDefault(); e.stopPropagation(); openPage(a.dataset.goto);
+  const target=a.dataset.focus && document.querySelector(a.dataset.focus);
+  if(target){
+    setTimeout(()=>{ target.scrollIntoView({behavior:'smooth',block:'center'});
+      if(a.hasAttribute('data-flip')) target.classList.add('open');
+      target.classList.remove('pulse'); void target.offsetWidth; target.classList.add('pulse'); },60);
+  }
+});
+
+/* ---------- lightbox ---------- */
+const lb=document.getElementById('lb'), lbImg=lb.querySelector('img'), lbCap=lb.querySelector('figcaption');
+document.querySelectorAll('.frame-art,.shot,.zoom').forEach(f=>f.onclick=()=>{
+  const img=f.querySelector('img'); lbImg.src=f.dataset.full||img.src; lbImg.alt=img.alt;
+  lbImg.style.filter=f.classList.contains('shot')?'grayscale(1)':''; lbCap.textContent=f.dataset.cap||''; lb.classList.add('on');
+});
+lb.onclick=()=>lb.classList.remove('on');
+addEventListener('keydown',e=>{ if(e.key==='Escape') lb.classList.remove('on'); });
+
+/* ---------- piano ---------- */
+const piano=document.getElementById('piano');
+const whites=[['C','a',261.63],['D','s',293.66],['E','d',329.63],['F','f',349.23],['G','g',392.00],['A','h',440.00],['B','j',493.88],['C','k',523.25]];
+const blacks=[['C#','w',277.18,0],['D#','e',311.13,1],['F#','t',369.99,3],['G#','y',415.30,4],['A#','u',466.16,5]];
+const keyMap={}; let actx;
+function makeKey(label,key,freq,cls){ const k=document.createElement('div'); k.className='key '+cls; k.textContent=key.toUpperCase(); k.dataset.f=freq; keyMap[key]=k; return k; }
+whites.forEach(([n,k,f])=>piano.appendChild(makeKey(n,k,f,'')));
+blacks.forEach(([n,k,f,i])=>{ const b=makeKey(n,k,f,'blk'); b.style.left=`calc(${(i+1)*100/8}% - 3.8%)`; piano.appendChild(b); });
+function playKey(k){
+  try{ actx=actx||new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+  const t=actx.currentTime, f=+k.dataset.f, g=actx.createGain(); g.connect(actx.destination);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.35,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+1.6);
+  [[1,'triangle',1],[2,'sine',.35],[3,'sine',.12]].forEach(([mult,type,vol])=>{ const o=actx.createOscillator(), og=actx.createGain(); o.type=type; o.frequency.value=f*mult; og.gain.value=vol; o.connect(og).connect(g); o.start(t); o.stop(t+1.7); });
+  k.classList.add('down'); setTimeout(()=>k.classList.remove('down'),160);
+  const n=document.createElement('span'); n.className='note-fly'; n.textContent=['♪','♫','♩','♬'][Math.random()*4|0];
+  n.style.left=(k.offsetLeft+k.offsetWidth/2-8)+'px'; n.style.top='-10px'; piano.appendChild(n); setTimeout(()=>n.remove(),1000);
+}
+piano.addEventListener('pointerdown',e=>{ const k=e.target.closest('.key'); if(k){ e.preventDefault(); playKey(k);} });
+addEventListener('keydown',e=>{
+  if(e.repeat||e.metaKey||e.ctrlKey||/INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  if(!document.getElementById('piano-page').classList.contains('on')) return;
+  const k=keyMap[e.key.toLowerCase()]; if(k) playKey(k);
+});
+
+
+/* ---------- project windows ---------- */
+const PROJ={
+  shaghayegh:{ico:'🌺',bg:'#ffc2d1',title:'Shaghayegh',meta:'HuskyHack 2026 · 🏆 "Untold Story" award · team of 2 · 12 hours',
+    sum:'An interactive 3D field of more than 40,000 poppies beneath Damavand Mountain. Each flower represents a victim, a life, and a story that should never be forgotten. Visitors land in the field and walk through thousands of flowers stretching across the landscape.',
+    pts:['Built with my teammate Hilda Karimpour in only 12 hours at HuskyHack 2026','Rendered a field of 40,000+ poppies as an explorable 3D environment in Three.js','Modelled assets for the scene in Blender and used Python in our pipeline','Won the "Untold Story" award. We plan to keep developing it into a more immersive, meaningful experience'],
+    tech:['Three.js','Blender','Python','JavaScript'],
+    links:[['🌺 see the project','https://lnkd.in/eX_r7tyT'],['📝 devpost','https://lnkd.in/eNmCwF3N']]},
+  musicmind:{ico:'🎵',bg:'var(--lilac)',title:'MusicMind',meta:'Oct 2026 – present · EECS 3311 software design',
+    sum:'A Java AI agent that turns plain-language goals, like "chill songs for studying late at night", into real Spotify playlists using OpenAI GPT-4o.',
+    pts:['Integrated the Spotify (OAuth PKCE), Last.fm and OpenAI APIs','Stored listening history and preferences in PostgreSQL','Applied Strategy, Command, Adapter and Facade patterns across a shared JavaFX GUI and CLI core','Wrote 1,039 JUnit tests, including repository tests against an embedded PostgreSQL database'],
+    tech:['Java','JavaFX','OpenAI API','Spotify API','Last.fm API','PostgreSQL','JUnit'],
+    links:[['view on GitHub ↗','https://github.com/sarinakavoli/EECS3311-MusicMind']]},
+  campus:{ico:'🏫',bg:'var(--mint)',title:'YorkU Campus Game',meta:'May 2026 – present · undergraduate research · 5-person team',
+    sum:'A Unity game that helps first-year students find their way around York University by exploring playable versions of real campus locations.',
+    pts:['Built 4 campus levels in Unity/C#, modelling key university locations in Blender','Implemented C# gameplay mechanics and UI that guide new students through key locations','Collaborated in a 5-person Git team','Refined gameplay from the feedback of 10+ student playtesters'],
+    tech:['Unity','C#','Blender','Git'],links:[]},
+  planner:{ico:'📅',bg:'var(--sky)',title:'Smart Study Planner',meta:'Jan – Mar 2026 · full-stack web app',
+    sum:'A full-stack study planner that keeps track of assignments and study tasks with a calendar view, overdue alerts and category-based tracking.',
+    pts:['Built a React front-end with a calendar view, overdue alerts and task categories','Developed 5 REST API endpoints in Spring Boot to create, update, delete, search and track tasks','Stored tasks in PostgreSQL','Wrote JUnit tests for the REST API to verify task creation, updates and search'],
+    tech:['React','Spring Boot','Java','PostgreSQL','REST APIs','JUnit'],
+    links:[['view on GitHub ↗','https://github.com/sarinakavoli/smart-study-planner']]},
+  bike:{ico:'🚲',bg:'var(--butter)',title:'Bike Sharing Database System',meta:'Sep – Dec 2025 · database design',
+    sum:'A relational database for a real bike-sharing platform (SoBi Hamilton), designed from business requirements all the way to reporting queries.',
+    pts:['Translated business requirements into ER diagrams and a normalized relational schema','Designed a normalized (3NF) 14-table database','Enforced data integrity with keys, constraints and referential rules in SQL Server','Wrote 20+ SQL queries (JOINs, GROUP BY, subqueries, aggregation) for rental-tracking reports'],
+    tech:['MS SQL Server','SQL','ER modelling','3NF'],links:[]},
+  site:{ico:'🌐',bg:'var(--pink-l)',title:'This Website',meta:'Nov 2026 · personal project',
+    sum:'The little corner of the internet you are on right now: a handmade, retro-inspired personal site for my code, art, film photos and music.',
+    pts:['Hand-written HTML, CSS and JavaScript with no framework','A boot-up intro, tabbed "OS window" pages and a draggable sticker layer','A playable Web Audio piano, a film-strip photo viewer and a lightbox gallery','Built to be keyboard-accessible and to respect reduced-motion settings'],
+    tech:['HTML','CSS','JavaScript','Web Audio API'],links:[]},
+};
+const pm=document.getElementById('pm');
+function openProj(id){ const d=PROJ[id]; if(!d) return;
+  const ico=document.getElementById('pm-ico'); ico.textContent=d.ico; ico.style.background=d.bg;
+  document.getElementById('pm-title').textContent=d.title;
+  document.getElementById('pm-meta').textContent=d.meta;
+  document.getElementById('pm-sum').textContent=d.sum;
+  document.getElementById('pm-path').textContent='C:\\projects\\'+id+'.exe';
+  const ul=document.getElementById('pm-pts'); ul.innerHTML=''; d.pts.forEach(t=>{const li=document.createElement('li'); li.textContent=t; ul.appendChild(li);});
+  const tc=document.getElementById('pm-tech'); tc.innerHTML=''; d.tech.forEach(t=>{const i=document.createElement('i'); i.textContent=t; tc.appendChild(i);});
+  const ln=document.getElementById('pm-links'); ln.innerHTML='';
+  (d.links.length?d.links:[['more on my GitHub ↗','https://github.com/sarinakavoli']]).forEach(([t,u])=>{const a=document.createElement('a'); a.textContent=t; a.href=u; a.target='_blank'; a.rel='noopener'; ln.appendChild(a);});
+  pm.classList.add('on'); pm.querySelector('.pm-x').focus();
+}
+document.querySelectorAll('[data-proj]').forEach(c=>{ c.onclick=()=>openProj(c.dataset.proj); c.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();openProj(c.dataset.proj);} }; });
+pm.onclick=e=>{ if(e.target===pm||e.target.closest('.pm-x')) pm.classList.remove('on'); };
+addEventListener('keydown',e=>{ if(e.key==='Escape') pm.classList.remove('on'); });
+
+
+/* ---------- résumé + email windows ---------- */
+function openDlg(id){ const d=document.getElementById('dlg-'+id);
+  const f=d.querySelector('iframe[data-src]'); if(f&&!f.src) f.src=f.dataset.src;
+  d.classList.add('on'); d.querySelector('.dlg-x').focus(); }
+function closeDlgs(){ document.querySelectorAll('.dlg.on').forEach(d=>d.classList.remove('on')); }
+document.querySelectorAll('[data-open]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); openDlg(a.dataset.open); }));
+document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{ if(e.target===d||e.target.closest('.dlg-x')) closeDlgs(); }));
+addEventListener('keydown',e=>{ if(e.key==='Escape') closeDlgs(); });
+document.getElementById('em-copy').onclick=async function(){
+  const t=document.getElementById('em-text').textContent;
+  try{ await navigator.clipboard.writeText(t); }catch(err){ const r=document.createRange(); r.selectNodeContents(document.getElementById('em-text')); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); try{document.execCommand('copy');}catch(e2){} }
+  this.textContent='✓ copied!'; setTimeout(()=>this.textContent='📋 copy',1600);
+};
+
+/* ---------- flip cards ---------- */
+document.querySelectorAll('.flip').forEach(f=>{
+  f.onclick=()=>f.classList.toggle('open');
+  f.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();f.classList.toggle('open');} };
+});
+
+/* ---------- on my easel (rotating artwork) ---------- */
+const arts=[...document.querySelectorAll('#gallery .frame-art')];
+const eImg=document.getElementById('easelImg'), eCap=document.getElementById('easelCap'), eDots=document.getElementById('easelDots');
+arts.forEach(()=>eDots.appendChild(document.createElement('i')));
+let ei=0;
+function showArt(i){ ei=(i+arts.length)%arts.length; const src=arts[ei].querySelector('img');
+  eImg.style.opacity=0; setTimeout(()=>{ eImg.src=src.src; eImg.alt=src.alt; eImg.style.opacity=1; },250);
+  eCap.textContent=arts[ei].dataset.cap; [...eDots.children].forEach((d,j)=>d.classList.toggle('on',j===ei)); }
+showArt(0);
+let easelTimer=setInterval(()=>showArt(ei+1),4000);
+document.getElementById('easel').onclick=()=>arts[ei].click();
+
+
+/* ---------- visitor counter ---------- */
+let n=1337; try{ n=+(localStorage.getItem('visits')||1336)+1; localStorage.setItem('visits',n);}catch(e){}
+document.getElementById('counter').innerHTML=String(n).padStart(6,'0').split('').map(d=>`<span>${d}</span>`).join('');
+
+/* ---------- guestbook (local only) ---------- */
+const entries=document.getElementById('entries');
+function addEntry(name,msg,date){ const d=document.createElement('div'); d.className='entry';
+  const b=document.createElement('b'); b.textContent=name; const s=document.createElement('small'); s.textContent=date;
+  d.append(b,' · ',s,document.createElement('br'),msg); entries.prepend(d); }
+let saved=[]; try{ saved=JSON.parse(localStorage.getItem('gb')||'[]'); }catch(e){}
+saved.forEach(e=>addEntry(e.n,e.m,e.d));
+document.getElementById('gb').onsubmit=e=>{ e.preventDefault(); const f=e.target;
+  const d=new Date().toLocaleDateString('en-GB').replace(/\//g,'.');
+  addEntry(f.n.value,f.m.value,d); saved.push({n:f.n.value,m:f.m.value,d});
+  try{ localStorage.setItem('gb',JSON.stringify(saved)); }catch(err){} f.reset(); };
+
+/* ---------- draggable stickers ---------- */
+document.querySelectorAll('.sticker').forEach(s=>{
+  s.addEventListener('pointerdown',e=>{
+    s.setPointerCapture(e.pointerId); s.classList.add('drag');
+    const r=s.getBoundingClientRect(), ox=e.clientX-r.left, oy=e.clientY-r.top;
+    const move=ev=>{ s.style.left=(ev.clientX-ox+scrollX)+'px'; s.style.top=(ev.clientY-oy+scrollY)+'px'; s.style.right='auto'; };
+    const up=()=>{ s.classList.remove('drag'); s.removeEventListener('pointermove',move); s.removeEventListener('pointerup',up); };
+    s.addEventListener('pointermove',move); s.addEventListener('pointerup',up);
+  });
+});
+
+/* ---------- sparkle cursor trail ---------- */
+const sparks=['✦','✧','♡','⋆','·'], cols=['#ff7eb6','#c9b6ff','#fff','#ffe066','#7ee0a8'];
+let last=0;
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  addEventListener('pointermove',e=>{
+    const now=performance.now(); if(now-last<40) return; last=now;
+    const s=document.createElement('span'); s.className='spark';
+    s.textContent=sparks[Math.random()*sparks.length|0];
+    s.style.color=cols[Math.random()*cols.length|0];
+    s.style.left=e.clientX+'px'; s.style.top=e.clientY+'px';
+    s.style.setProperty('--dx',(Math.random()*30-15)+'px'); s.style.setProperty('--dy',(Math.random()*24+8)+'px');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),800);
+  });
+}
+</script>
+</body>
+</html>
