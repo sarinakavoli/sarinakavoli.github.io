@@ -13,7 +13,7 @@
   :root[data-theme="dark"]{--action-secondary:var(--grayscale-800);--action-secondary-hover:var(--grayscale-750);--action-secondary-click:var(--grayscale-700);--action-error:var(--red-700);--action-error-hover:var(--red-800);--action-error-click:var(--red-850);--action-error-disabled:var(--red-950);--action-warning:var(--yellow-200);--action-warning-hover:var(--yellow-300);--action-warning-click:var(--yellow-400);--action-warning-disabled:var(--yellow-900);--text-on-warning:var(--grayscale-900);--border-action-secondary:var(--grayscale-700)}
   *{box-sizing:border-box;margin:0}
   html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{font-family:Geist,system-ui,sans-serif;color:var(--text-primary);background:var(--surface-primary);-webkit-font-smoothing:antialiased;transition:background var(--t-color) var(--ease),color var(--t-color) var(--ease)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text-primary);background:var(--surface-primary);-webkit-font-smoothing:antialiased;transition:background var(--t-color) var(--ease),color var(--t-color) var(--ease)}
   .hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow:hidden}
   .bgimg{position:absolute;inset:0;z-index:0;background:var(--surface-primary)}
   .theme svg{width:20px;height:20px;display:block}
@@ -21,7 +21,7 @@
   .theme:hover{transform:rotate(-20deg);background:var(--surface-secondary-hover)}
   .herobody{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:4vw;padding:0 6vw 10vh}
   .intro{max-width:680px}
-  h1{font-size:clamp(48px,7vw,96px);font-weight:700;letter-spacing:-.05em;line-height:.95;margin:12px 0 16px}
+  h1{font-size:clamp(48px,7vw,96px);font-weight:400;letter-spacing:-.05em;line-height:1;margin:12px 0 16px}
   .lead{font-size:clamp(18px,1.6vw,20px);line-height:1.6;color:var(--text-secondary);max-width:560px;margin-bottom:32px}
   .hero-icons{display:flex;gap:32px;flex-wrap:wrap;align-items:center}
   .hero-icons a.ico{display:inline-flex;align-items:center;gap:8px;color:var(--text-primary);text-decoration:none;transition:opacity var(--t-color) var(--ease)}
@@ -211,3 +211,12 @@
 /* Home: icons before the page link labels */
 .hero-links .sitenav a{gap:8px}
 .hero-links .sitenav a svg{flex:none}
+
+/* Font: the device's system font (San Francisco on Apple, Segoe UI on Windows), like iliall.com;
+   page titles use it at regular weight with tight tracking. */
+/* Home on wide screens: the text card lines up with the badge's card, same top and bottom edge.
+   Home.tsx measures the badge sleeve and sets --badge-top / --badge-h; the numbers are fallbacks. */
+@media (min-width:901px){
+  .herobody{align-items:start}
+  .intro.card{margin-top:var(--badge-top,198px);min-height:var(--badge-h,453px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+}
