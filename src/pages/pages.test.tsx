@@ -31,18 +31,19 @@ describe('project data', () => {
 })
 
 describe('pages', () => {
-  it('Projects shows one feature and five list rows linking to the project page', () => {
+  it('Projects features MusicMind and shows the other five as cards', () => {
     const { container } = render(<Projects />)
     expect(container.querySelectorAll('.feature')).toHaveLength(1)
-    const rows = container.querySelectorAll('.plist li')
-    expect(rows).toHaveLength(5)
-    expect(rows[0].querySelector('a')).toHaveAttribute('href', '/project/?p=musicmind')
-    expect(container.querySelector('.feature')).toHaveAttribute('href', '/project/?p=shaghayegh')
+    expect(container.querySelector('.feature')).toHaveAttribute('href', '/project/?p=musicmind')
+    const cards = container.querySelectorAll('.pgrid a.tile')
+    expect(cards).toHaveLength(5)
+    expect(cards[0]).toHaveAttribute('href', '/project/?p=shaghayegh')
   })
 
   it('Experience shows three roles, the education heading and no pills', () => {
     const { container } = render(<Experience />)
     expect(container.querySelectorAll('h2.rtitle')).toHaveLength(3)
+    expect(container.querySelectorAll('.tile h2.rtitle')).toHaveLength(3)
     expect(container.querySelectorAll('h3.rtitle')).toHaveLength(1)
     expect(container.querySelector('.pill')).toBeNull()
   })
@@ -50,6 +51,7 @@ describe('pages', () => {
   it('Skills shows five groups', () => {
     const { container } = render(<Skills />)
     expect(container.querySelectorAll('h2.group')).toHaveLength(5)
+    expect(container.querySelectorAll('.tile h2.group')).toHaveLength(5)
   })
 
   it('Project page for ?p=bike shows the project and updates the titles', () => {

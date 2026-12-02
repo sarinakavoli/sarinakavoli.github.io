@@ -5,9 +5,7 @@ export function getTheme(): Theme {
   if (set === 'dark' || set === 'light') return set
   let stored: string | null = null
   try { stored = localStorage.getItem('theme') } catch { /* storage blocked */ }
-  if (stored === 'dark' || stored === 'light') return stored
-  const dark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches
-  return dark ? 'dark' : 'light'
+  return stored === 'light' ? 'light' : 'dark' // dark is the default
 }
 
 export function setTheme(t: Theme): void {

@@ -40,7 +40,7 @@ export default function Home() {
         <div className="herobody" ref={body}>
           <div className="intro card">
             <h1>Hi, I’m Sarina</h1>
-            <p className="lead">A fourth year Computer Science student who builds full stack apps, research tools and award winning hackathon projects, with Java, Python, React and Spring Boot.</p>
+            <p className="lead">Fourth-year Computer Science student at York University, developing full-stack applications, AI-powered software, and interactive systems.</p>
             <div className="hero-links">
               <IconLinks variant="hero" />
               <PageLinks showHome={false} withIcons />

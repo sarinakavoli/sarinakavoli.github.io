@@ -1,8 +1,8 @@
-<meta name="theme-color" content="#FAFAFA">
+<meta name="theme-color" content="#181818">
 <script>
-  // Pick the theme before anything paints: saved choice, else the device setting.
+  // Pick the theme before anything paints: the saved choice, else dark (light is the option).
   (function(){ let t; try{ t = localStorage.getItem('theme') }catch(e){}
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+    if (t !== 'light') t = 'dark'
     document.documentElement.dataset.theme = t
     document.querySelector('meta[name="theme-color"]').content = t === 'dark' ? '#181818' : '#FAFAFA' })()
 </script>

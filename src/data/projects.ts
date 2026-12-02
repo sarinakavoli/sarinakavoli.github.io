@@ -39,8 +39,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
       ]
     ],
     year: "2026",
-    short: "An explorable 3D field of 40,000+ poppies beneath Damavand, built in 12 hours with a teammate. Each flower stands for a life and a story.",
-    featured: true
+    short: "An explorable 3D field of 40,000+ poppies beneath Damavand, built in 12 hours with a teammate. Each flower stands for a life and a story."
   },
   musicmind: {
     name: "MusicMind",
@@ -65,7 +64,8 @@ export const PROJECTS: Record<ProjectId, Project> = {
       ]
     ],
     year: "2026",
-    short: "An AI agent that turns plain language goals into Spotify playlists."
+    short: "An AI agent that turns plain language goals into Spotify playlists.",
+    featured: true
   },
   campus: {
     name: "YorkU Campus Game",

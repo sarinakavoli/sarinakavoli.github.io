@@ -53,6 +53,11 @@ describe('ThemeToggle', () => {
     expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeTruthy()
   })
 
+  it('defaults to dark when nothing is saved, even if the device prefers light', () => {
+    render(<ThemeToggle />)
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument()
+  })
+
   it('reads the stored theme on a later render', () => {
     localStorage.setItem('theme', 'dark')
     render(<ThemeToggle />)
