@@ -55,11 +55,11 @@
   .back a:hover{transform:translateX(3px)}
   .back .bars{height:34px;margin:0 16px 16px;background:var(--text-primary);opacity:.55;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='1'%3E%3Crect width='2' height='1'/%3E%3Crect x='4' width='1' height='1'/%3E%3C/svg%3E") 0 0/9px 100% repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='1'%3E%3Crect width='2' height='1'/%3E%3Crect x='4' width='1' height='1'/%3E%3C/svg%3E") 0 0/9px 100% repeat-x}
   .pill{display:inline-flex;align-items:center;gap:4px;padding:8px 16px;border-radius:9999px;background:var(--surface-secondary);color:var(--text-primary);text-decoration:none;font-weight:600;font-size:14px;border:0;cursor:pointer}
-  .pill.primary{background:var(--action-primary);color:#fff}
+  .pill.primary{background:var(--action-primary);color:var(--text-on-action)}
   main{max-width:1000px;margin:0 auto;padding:40px 6vw 96px}
   main section{padding:48px 0;position:relative}
   h2{font-size:20px;letter-spacing:-.02em;color:var(--text-primary);font-weight:700;margin-bottom:16px}
-  .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.chips i{font-style:normal;font-size:12px;color:var(--chip-text);background:var(--chip-bg);border-radius:9999px;padding:2px 8px}
+  .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.chips i{font-style:normal;font-size:12px;color:var(--chip-text);background:var(--chip-bg);border:1px solid transparent;border-radius:9999px;padding:1px 7px}
   @media (max-width:900px){
     .hero{min-height:auto}
     .herobody{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0 6vw 48px}
@@ -89,7 +89,7 @@
   .detail h2{margin-top:4px}
   .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
   .pill{display:inline-flex;align-items:center;gap:4px;padding:12px 16px;border-radius:9999px;background:var(--surface-secondary);color:var(--text-primary);text-decoration:none;font-weight:600;font-size:14px}
-  .pill.primary{background:var(--action-primary);color:#fff}
+  .pill.primary{background:var(--action-primary);color:var(--text-on-action)}
   .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
   .skillgrid h3{font-size:14px;margin-bottom:8px}
   .edu p{color:var(--text-secondary);margin-top:4px;line-height:1.55}
@@ -106,7 +106,7 @@
   .pdf-status{color:var(--text-tertiary);padding:40px 0}
   .pdf-fallback{text-align:center;color:var(--text-tertiary);font-size:14px;margin-top:12px}.pdf-fallback a{color:var(--text-info)}
   button.pill{border:0;cursor:pointer;font-family:inherit}
-  .contact-card{padding:24px;border-radius:16px;background:var(--surface-card);border:1px solid var(--border-primary);margin-bottom:16px}
+  .contact-card{padding:24px;border-radius:16px;background:var(--surface-card);border:1px solid var(--border-card);box-shadow:var(--shadow-card);margin-bottom:16px}
   .contact-card .addr{font-size:clamp(24px,4vw,30px);font-weight:700;letter-spacing:-.02em;margin:8px 0 4px;word-break:break-all}
   .logo{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-left:4px;background-color:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 
@@ -148,7 +148,7 @@
   p,li{text-wrap:pretty}
   .contact-card .label{font-size:14px;color:var(--text-tertiary);font-weight:500}
   /* Projects: one featured project, then a quieter list */
-  .feature{display:block;padding:32px 32px 24px;border-radius:24px;background:var(--surface-card);border:1px solid var(--border-primary);color:var(--text-primary);text-decoration:none;margin-bottom:32px;transition:border-color var(--t-color) var(--ease)}
+  .feature{display:block;padding:32px 32px 24px;border-radius:24px;background:var(--surface-card);border:1px solid var(--border-card);box-shadow:var(--shadow-card);color:var(--text-primary);text-decoration:none;margin-bottom:32px;transition:border-color var(--t-color) var(--ease)}
   .feature:hover{border-color:var(--border-action-primary)}
   .feature .meta{font-size:14px;color:var(--text-tertiary);margin-bottom:8px}
   .feature h2{font-size:clamp(30px,4vw,36px);letter-spacing:-.03em;margin:0 0 8px}
@@ -192,7 +192,7 @@
 .hero-links .sitenav{margin-top:0}
 
 /* Home: the text sits on a card so it reads as one solid block over the 0/1 background */
-.intro.card{background:var(--surface-card);border:1px solid var(--border-primary);border-radius:24px;padding:48px;box-shadow:0 30px 60px rgba(20,20,50,.12)}
+.intro.card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:24px;padding:48px;box-shadow:var(--shadow-card)}
 @media (max-width:900px){.intro.card{padding:24px;border-radius:16px}}
 /* Home: icons before the page link labels */
 .hero-links .sitenav a{gap:8px}
@@ -208,7 +208,7 @@
 }
 
 /* Cards: Experience roles, project cards and skill groups share the Education card look */
-.tile,.edu{padding:24px;border-radius:16px;background:var(--surface-card);border:1px solid var(--border-primary)}
+.tile,.edu{padding:24px;border-radius:16px;background:var(--surface-card);border:1px solid var(--border-card);box-shadow:var(--shadow-card)}
 .tiles{display:grid;gap:16px}
 .role .when{color:var(--text-tertiary);font-size:14px;margin:0 0 4px}
 .role p:last-child{color:var(--text-secondary);line-height:1.55;margin-top:4px;font-size:16px}
@@ -224,11 +224,12 @@
 .skillgrid{gap:16px}
 @media (max-width:700px){.tile,.edu{padding:16px}}
 
-/* Card surface and tag colors. Light: white cards, pale blue tags (unchanged).
+/* Card surface and tag colors. Light: white cards with a darker border and the home card's shadow, grey tags.
    Dark: cards one step lighter than the page (1.19:1) and neutral grey tags (text 10:1),
-   so blue only marks links and actions. */
-:root{--surface-card:var(--grayscale-00);--chip-bg:var(--primary-50);--chip-text:var(--primary-600)}
-:root[data-theme="dark"]{--surface-card:var(--grayscale-800);--chip-bg:var(--grayscale-750);--chip-text:var(--grayscale-150)}
+   so in both themes blue only marks links and actions. Tags keep a transparent border so
+   Windows high contrast mode still draws their outline. */
+:root{--surface-card:var(--grayscale-00);--border-card:var(--grayscale-200);--shadow-card:0 30px 60px rgba(20,20,50,.12);--chip-bg:var(--grayscale-100);--chip-text:var(--grayscale-700)}
+:root[data-theme="dark"]{--surface-card:var(--grayscale-800);--border-card:var(--border-primary);--chip-bg:var(--grayscale-750);--chip-text:var(--grayscale-150)}
 
 /* Inner pages: the 0/1 pattern stays at the sides and fades out behind the text column */
 .page-bg{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 640px),transparent calc(50% - 520px),transparent calc(50% + 520px),#000 calc(50% + 640px),#000 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 640px),transparent calc(50% - 520px),transparent calc(50% + 520px),#000 calc(50% + 640px),#000 100%)}
