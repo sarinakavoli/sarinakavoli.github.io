@@ -15,9 +15,9 @@ export default function Project() {
       currentIsParent
       mainClassName="detail"
       title={<h1>{d.name}</h1>}
-      intro={<p style={{ fontSize: 14, color: 'var(--text-tertiary)' }}>{d.meta}</p>}
+      intro={<p className="pmeta">{d.meta}</p>}
     >
-      <section><p style={{ fontSize: 18, lineHeight: 1.65, color: 'var(--text-secondary)', maxWidth: 700 }}>{d.summary}</p></section>
+      <section><p className="psummary">{d.summary}</p></section>
       <section>
         <h2>What I built</h2>
         <ul>{d.points.map(t => <li key={t}>{t}</li>)}</ul>
