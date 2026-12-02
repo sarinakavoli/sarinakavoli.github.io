@@ -59,7 +59,7 @@
   main{max-width:1000px;margin:0 auto;padding:40px 6vw 96px}
   main section{padding:48px 0;position:relative}
   h2{font-size:20px;letter-spacing:-.02em;color:var(--text-primary);font-weight:700;margin-bottom:16px}
-  .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.chips i{font-style:normal;font-size:12px;color:var(--text-info);background:var(--surface-accent-subtle);border-radius:9999px;padding:2px 8px}
+  .chips{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.chips i{font-style:normal;font-size:12px;color:var(--chip-text);background:var(--chip-bg);border-radius:9999px;padding:2px 8px}
   @media (max-width:900px){
     .hero{min-height:auto}
     .herobody{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:0 6vw 48px}
@@ -106,7 +106,7 @@
   .pdf-status{color:var(--text-tertiary);padding:40px 0}
   .pdf-fallback{text-align:center;color:var(--text-tertiary);font-size:14px;margin-top:12px}.pdf-fallback a{color:var(--text-info)}
   button.pill{border:0;cursor:pointer;font-family:inherit}
-  .contact-card{padding:24px;border-radius:16px;background:var(--surface-primary-subtle);border:1px solid var(--border-primary);margin-bottom:16px}
+  .contact-card{padding:24px;border-radius:16px;background:var(--surface-card);border:1px solid var(--border-primary);margin-bottom:16px}
   .contact-card .addr{font-size:clamp(24px,4vw,30px);font-weight:700;letter-spacing:-.02em;margin:8px 0 4px;word-break:break-all}
   .logo{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-left:4px;background-color:currentColor;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center}
 
@@ -148,7 +148,7 @@
   p,li{text-wrap:pretty}
   .contact-card .label{font-size:14px;color:var(--text-tertiary);font-weight:500}
   /* Projects: one featured project, then a quieter list */
-  .feature{display:block;padding:32px 32px 24px;border-radius:24px;background:var(--surface-primary-subtle);border:1px solid var(--border-primary);color:var(--text-primary);text-decoration:none;margin-bottom:32px;transition:border-color var(--t-color) var(--ease)}
+  .feature{display:block;padding:32px 32px 24px;border-radius:24px;background:var(--surface-card);border:1px solid var(--border-primary);color:var(--text-primary);text-decoration:none;margin-bottom:32px;transition:border-color var(--t-color) var(--ease)}
   .feature:hover{border-color:var(--border-action-primary)}
   .feature .meta{font-size:14px;color:var(--text-tertiary);margin-bottom:8px}
   .feature h2{font-size:clamp(30px,4vw,36px);letter-spacing:-.03em;margin:0 0 8px}
@@ -192,7 +192,7 @@
 .hero-links .sitenav{margin-top:0}
 
 /* Home: the text sits on a card so it reads as one solid block over the 0/1 background */
-.intro.card{background:var(--surface-primary-subtle);border:1px solid var(--border-primary);border-radius:24px;padding:48px;box-shadow:0 30px 60px rgba(20,20,50,.12)}
+.intro.card{background:var(--surface-card);border:1px solid var(--border-primary);border-radius:24px;padding:48px;box-shadow:0 30px 60px rgba(20,20,50,.12)}
 @media (max-width:900px){.intro.card{padding:24px;border-radius:16px}}
 /* Home: icons before the page link labels */
 .hero-links .sitenav a{gap:8px}
@@ -208,7 +208,7 @@
 }
 
 /* Cards: Experience roles, project cards and skill groups share the Education card look */
-.tile,.edu{padding:24px;border-radius:16px;background:var(--surface-primary-subtle);border:1px solid var(--border-primary)}
+.tile,.edu{padding:24px;border-radius:16px;background:var(--surface-card);border:1px solid var(--border-primary)}
 .tiles{display:grid;gap:16px}
 .role .when{color:var(--text-tertiary);font-size:14px;margin:0 0 4px}
 .role p:last-child{color:var(--text-secondary);line-height:1.55;margin-top:4px;font-size:16px}
@@ -223,3 +223,17 @@
 .pgrid .chips{margin-top:auto;padding-top:12px}
 .skillgrid{gap:16px}
 @media (max-width:700px){.tile,.edu{padding:16px}}
+
+/* Card surface and tag colors. Light: white cards, pale blue tags (unchanged).
+   Dark: cards one step lighter than the page (1.19:1) and neutral grey tags (text 10:1),
+   so blue only marks links and actions. */
+:root{--surface-card:var(--grayscale-00);--chip-bg:var(--primary-50);--chip-text:var(--primary-600)}
+:root[data-theme="dark"]{--surface-card:var(--grayscale-800);--chip-bg:var(--grayscale-750);--chip-text:var(--grayscale-150)}
+
+/* Inner pages: the 0/1 pattern stays at the sides and fades out behind the text column */
+.page-bg{-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 640px),transparent calc(50% - 520px),transparent calc(50% + 520px),#000 calc(50% + 640px),#000 100%);mask-image:linear-gradient(to right,#000 0,#000 calc(50% - 640px),transparent calc(50% - 520px),transparent calc(50% + 520px),#000 calc(50% + 640px),#000 100%)}
+
+/* Skills: three columns on wide screens (3 + 2), two on tablets, one on phones */
+.skillgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.skillgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.skillgrid{grid-template-columns:1fr}}
