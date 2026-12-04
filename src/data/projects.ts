@@ -154,7 +154,7 @@ export const PROJECTS: Record<ProjectId, Project> = {
     links: [
       [
         "View the code",
-        "https://github.com/sarinakavoli/sarinakavoli.github.io"
+        "https://github.com/sarinakavoli/portfolio"
       ]
     ],
     year: "2026",
